@@ -33,7 +33,7 @@ export default async function CampaignsPage() {
             ))}
           </ul>
         ) : (
-          <div className="grid gap-6 border-y border-ink py-10 lg:grid-cols-12">
+          <div className="grid gap-6 border-t border-ink pt-10 lg:grid-cols-12">
             <p className={`${prose} lg:col-span-7`}>
               We&rsquo;re vetting the first organizations now: their IRS status, their state
               registration, and their plan. Campaigns appear here once a nonprofit has agreed in

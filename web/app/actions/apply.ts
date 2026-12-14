@@ -28,7 +28,7 @@ export async function submitApplication(_prev: ApplicationState, fd: FormData): 
   const need = (k: string, msg: string) => {
     if (!values[k]) e[k] = msg;
   };
-  need("legalName", "Enter your organization's legal name.");
+  need("legalName", "Enter your organization’s legal name.");
   const ein = normalizeEin(values.ein);
   if (!ein) e.ein = "An EIN has nine digits, like 12-3456789.";
   if (values.nonprofitType !== "501c3" && values.nonprofitType !== "501c4")
@@ -48,7 +48,7 @@ export async function submitApplication(_prev: ApplicationState, fd: FormData): 
   need("timeline", "Give a rough timeline.");
   need("advocacyBy", "Choose who will do the advocacy.");
   if (values.nonprofitType === "501c3" && !["yes", "no", "unsure"].includes(values.hElection))
-    e.hElection = "Tell us whether you've made the 501(h) election.";
+    e.hElection = "Tell us whether you’ve made the 501(h) election.";
   const attestations = Object.fromEntries(ATTESTATIONS.map(([k]) => [k, checked(fd, `attest_${k}`)]));
   if (!Object.values(attestations).every(Boolean)) e.attestations = "Confirm all four statements.";
 
@@ -59,7 +59,7 @@ export async function submitApplication(_prev: ApplicationState, fd: FormData): 
     return { status: "error", message: TOO_MANY, fieldErrors: {}, values };
   }
   if (!(await verifyHuman(text(fd, "cf-turnstile-response", 4096) || null))) {
-    return { status: "error", message: "We couldn't check you're human. Try again.", fieldErrors: {}, values };
+    return { status: "error", message: "We couldn’t check you’re human. Try again.", fieldErrors: {}, values };
   }
 
   if (!databaseConnected()) {

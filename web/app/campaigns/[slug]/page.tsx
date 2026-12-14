@@ -95,7 +95,7 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
                     <th scope="col" className="pb-3 font-medium">Line</th>
                     <th scope="col" className="hidden pb-3 font-medium sm:table-cell">Type</th>
                     <th scope="col" className="pb-3 text-right font-medium">Budget</th>
-                    <th scope="col" className="pb-3 text-right font-medium">Spent</th>
+                    <th scope="col" className="pb-3 pl-3 text-right font-medium">Spent</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -259,7 +259,7 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
           )}
 
           {taking && c.fundingMode === "pledge" && (
-            <section id="pledge" aria-labelledby="pledge-heading" className="scroll-mt-6 border-t-2 border-ink pt-10">
+            <section id="pledge" aria-labelledby="pledge-heading" className="scroll-mt-6 pt-2">
               <p className={label}>Back this campaign</p>
               <h2 id="pledge-heading" className={`${display} mt-3 text-4xl sm:text-5xl`}>
                 Pledge your support.
@@ -268,7 +268,7 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
                 {[
                   ["Pledge now", "Choose an amount. Nothing is charged."],
                   ["Confirm by email", "Your pledge counts in the total once you click the link."],
-                  ["Give when it opens", "In January we email you once. Turn your pledge into a gift, or don't."],
+                  ["Give when it opens", "In January we email you once. Turn your pledge into a gift, or don’t."],
                 ].map(([t, d], i) => (
                   <li key={t} className="border-t border-ink pt-3">
                     <p className={`${label} text-muted`}>0{i + 1}</p>
@@ -317,6 +317,8 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
 function FundingPanel({ c }: { c: Campaign }) {
   const verb = c.fundingMode === "pledge" ? "pledged" : "raised";
   const pct = percent(c.raisedCents, c.goalCents);
+  // The bar stops at 100%; the figure says how far past the goal a campaign went.
+  const shown = c.goalCents > 0 ? Math.round((c.raisedCents / c.goalCents) * 100) : 0;
   return (
     <div className="border-2 border-ink bg-white p-6">
       <div className="flex items-center justify-between gap-2">
@@ -325,7 +327,7 @@ function FundingPanel({ c }: { c: Campaign }) {
       </div>
       <p className={`${display} mt-4 text-6xl`}>{money(c.raisedCents)}</p>
       <p className="mt-2 font-mono text-sm">
-        {verb} of a {money(c.goalCents)} goal · {pct}%
+        {verb} of a {money(c.goalCents)} goal · {shown}%
       </p>
       <div className="mt-4">
         <Progress value={c.raisedCents} max={c.goalCents} label={`${pct}% of the goal`} />
@@ -336,7 +338,7 @@ function FundingPanel({ c }: { c: Campaign }) {
           <dd className="mt-1 font-mono text-lg">{c.backerCount.toLocaleString("en-US")}</dd>
         </div>
         <div>
-          <dt className={`${label} text-muted`}>{c.status === "live" ? "Ends" : "Ended"}</dt>
+          <dt className={`${label} text-muted`}>{c.status === "live" || c.status === "paused" ? "Ends" : "Ended"}</dt>
           <dd className="mt-1 font-mono text-lg">{month(c.endsOn)}</dd>
         </div>
       </dl>
@@ -350,7 +352,7 @@ function FundingPanel({ c }: { c: Campaign }) {
       ) : (
         <p className="mt-6 border-t border-ink pt-4 text-sm">
           {c.status === "live"
-            ? "Gifts open with LOBY's public launch."
+            ? "Gifts open with LOBY’s public launch."
             : "This campaign is no longer taking support. Its reports stay here."}
         </p>
       )}

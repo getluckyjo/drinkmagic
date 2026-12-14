@@ -46,12 +46,12 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
     return { status: "error", message: TOO_MANY, fieldErrors: {}, values };
   }
   if (!(await verifyHuman(text(fd, "cf-turnstile-response", 4096) || null))) {
-    return { status: "error", message: "We couldn't check you're human. Try again.", fieldErrors: {}, values };
+    return { status: "error", message: "We couldn’t check you’re human. Try again.", fieldErrors: {}, values };
   }
 
   const campaign = await getCampaign(slug);
   if (!campaign || campaign.status !== "live" || campaign.fundingMode !== "pledge") {
-    return { status: "error", message: "This campaign isn't taking pledges.", fieldErrors: {}, values };
+    return { status: "error", message: "This campaign isn’t taking pledges.", fieldErrors: {}, values };
   }
 
   // Until LOBY registers as a fundraising platform in a state with a platform law, it can't
@@ -65,7 +65,7 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
     return {
       status: "error",
       message:
-        "We can't take pledges from your state to charity campaigns yet, while LOBY completes its state registration. We're sorry. Please check back in January.",
+        "We can’t take pledges from your state to charity campaigns yet, while LOBY completes its state registration. We’re sorry. Please check back in January.",
       fieldErrors: { state: "Not available in your state yet." },
       values,
     };
@@ -141,7 +141,7 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
 export async function confirmPledge(_prev: ConfirmState, fd: FormData): Promise<ConfirmState> {
   const token = text(fd, "token", 200);
   if (!token || !databaseConnected()) {
-    return { status: "error", message: "This link isn't valid." };
+    return { status: "error", message: "This link isn’t valid." };
   }
   if (!(await allowRequest("confirm"))) return { status: "error", message: TOO_MANY };
   const db = adminDb();
@@ -156,7 +156,7 @@ export async function confirmPledge(_prev: ConfirmState, fd: FormData): Promise<
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const p = pledge as any;
   const link = pledgeLinkState(p);
-  if (link === "invalid") return { status: "error", message: "This link isn't valid." };
+  if (link === "invalid") return { status: "error", message: "This link isn’t valid." };
   if (link === "expired") {
     return { status: "error", message: "This link has expired. Pledge again to get a new one." };
   }

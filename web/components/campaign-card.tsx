@@ -28,7 +28,8 @@ export function CampaignCard({ c }: { c: Campaign }) {
           <span>{c.backerCount.toLocaleString("en-US")} backers</span>
         </p>
         <p className={`${label} mt-4 border-t border-ink pt-3 text-muted`}>
-          {c.organization.displayName} · {NONPROFIT_LABEL[c.organization.nonprofitType]} · Ends {date(c.endsOn)}
+          {c.organization.displayName} · <span className="normal-case">{NONPROFIT_LABEL[c.organization.nonprofitType]}</span> ·{" "}
+          {c.status === "live" || c.status === "paused" ? "Ends" : "Ended"} {date(c.endsOn)}
         </p>
       </div>
     </article>

@@ -32,7 +32,7 @@ async function ConfirmContent({ searchParams }: { searchParams: PageProps<"/pled
 
   if (!pledge) {
     return (
-      <Notice title="This link isn't valid">
+      <Notice title="This link isn’t valid">
         <p>
           It may have been mistyped, or the pledge was cancelled. Go back to the campaign and pledge
           again to get a new link. <Link href="/campaigns" className="underline underline-offset-4">See the campaigns</Link>.

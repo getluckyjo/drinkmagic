@@ -57,7 +57,7 @@ export function pledgeConfirmEmail(a: {
       { button: { label: "Confirm my pledge", url: a.confirmUrl } },
       {
         small:
-          "A pledge is not a payment. When gifts open, we'll email you once to ask whether you want to turn it into a gift. If you didn't make this pledge, ignore this email and nothing happens.",
+          "A pledge is not a payment. When gifts open, we’ll email you once to ask whether you want to turn it into a gift. If you didn’t make this pledge, ignore this email and nothing happens.",
       },
       { p: DEDUCTIBILITY[a.nonprofitType] },
     ]),
@@ -66,10 +66,10 @@ export function pledgeConfirmEmail(a: {
 
 export function pledgeAlreadyConfirmedEmail(a: { campaignTitle: string; campaignUrl: string }) {
   return {
-    subject: "You've already pledged to this campaign",
-    ...render("You've already pledged", [
+    subject: "You’ve already pledged to this campaign",
+    ...render("You’ve already pledged", [
       { p: `Someone, probably you, tried to pledge again to "${a.campaignTitle}" with this email address.` },
-      { p: "Your confirmed pledge hasn't changed. To change the amount, reply to this email and we'll update it." },
+      { p: "Your confirmed pledge hasn’t changed. To change the amount, reply to this email and we’ll update it." },
       { button: { label: "See the campaign", url: a.campaignUrl } },
     ]),
   };
@@ -89,7 +89,7 @@ export function pledgeConfirmedEmail(a: {
       {
         p: `What happens next: when gifts open, we'll email you once to ask whether you want to turn your pledge into a gift. It goes straight to ${a.orgName}, a ${NONPROFIT_LABEL[a.nonprofitType]}. ${DEDUCTIBILITY[a.nonprofitType]}`,
       },
-      { p: "Until then you'll hear about milestones and monthly updates from the campaign, and nothing else unless you asked for it." },
+      { p: "Until then you’ll hear about milestones and monthly updates from the campaign, and nothing else unless you asked for it." },
       { button: { label: "See the campaign", url: a.campaignUrl } },
       { small: "Every email has a link to stop campaign updates. Reply to this email to cancel your pledge." },
     ]),
@@ -98,11 +98,11 @@ export function pledgeConfirmedEmail(a: {
 
 export function applicationReceivedEmail(a: { contactName: string; campaignTitle: string }) {
   return {
-    subject: "We've received your campaign application",
+    subject: "We’ve received your campaign application",
     ...render("Application received", [
       { p: `Thanks, ${a.contactName}. We've received your application for "${a.campaignTitle}".` },
       {
-        p: "What happens next: we check your organization's IRS and state records, then reply within 5 working days, usually to book a 30-minute call. If it's a fit, we build the campaign page with you: goal, budget, milestones and the people doing the work.",
+        p: "What happens next: we check your organization’s IRS and state records, then reply within 5 working days, usually to book a 30-minute call. If it’s a fit, we build the campaign page with you: goal, budget, milestones and the people doing the work.",
       },
       { small: "Questions? Reply to this email." },
     ]),

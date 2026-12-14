@@ -59,7 +59,7 @@ export default function AboutPage() {
     <main id="main" className="flex-1">
       <PageHeader eyebrow="About" title="Lobbying for the people." />
       <div className="mb-12">
-        <PhotoBand photo={photos.standing} id="counted-heading" eyebrow="Why LOBY" title="Stand up. Be counted." />
+        <PhotoBand photo={photos.standing} id="counted-heading" eyebrow="Speak up" title="Stand up. Be counted." />
       </div>
       <DocSections sections={sections} />
     </main>

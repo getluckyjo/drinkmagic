@@ -24,12 +24,12 @@ function Shell({
       <label htmlFor={id} className={label}>
         {text}
       </label>
+      {children}
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
+        <p id={`${id}-hint`} className="mt-2 text-sm text-muted">
           {hint}
         </p>
       )}
-      {children}
       {error && (
         <p id={`${id}-error`} className="mt-2 text-sm font-semibold">
           <span aria-hidden="true" className="mr-1 inline-block h-2 w-2 bg-signal" />
