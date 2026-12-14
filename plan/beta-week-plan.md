@@ -48,8 +48,9 @@ US card fees are higher than in Europe, about 2.9% + 30¢ (Stripe offers 501(c)(
 | LOBY at 5% plus card fees | $45.75 (91.5%) |
 
 - 5% is still within the moral range in `06-loby-pricing.md`, but in the US it makes LOBY the visibly more expensive option.
-- **Suggestion:** launch at **3%, falling to 1% above $250k**, and justify the gap to ActBlue with what LOBY adds: vetting, milestone payouts and a public ledger.
-- At 3%, paying the founders needs more volume (see 06), so this is your call.
+- **Decided (14 Dec 2026): stay at 5%**, falling to 3% from $50k and 1% above $250k. Justify the gap to ActBlue with what LOBY adds: vetting, milestone payouts and a public ledger.
+- Say it plainly on every campaign page: "Of your $50, $45.75 reaches the campaign."
+
 
 ### 3. Payments: frame LOBY as software for nonprofits, not "crowdfunding"
 
@@ -115,7 +116,7 @@ You already have all of these.
 
 | Day | Claude (build) | Johannes | Stef |
 |---|---|---|---|
-| **Mon 14** | Set up the Next.js app; design tokens; draft outreach emails and the content policy | Approve the domains and the new Supabase and Vercel projects; decide 3% vs 5% | **Take down the MAGIC cart, the psilocybin claims and the museum claims** (LOBY will link to MAGIC) |
+| **Mon 14** | Set up the Next.js app; design tokens; draft outreach emails and the content policy | Approve the domains and the new Supabase and Vercel projects | **Take down the MAGIC cart, the psilocybin claims and the museum claims** (LOBY will link to MAGIC) |
 | **Tue 15** | Database schema, security rules and test data; home page; how-it-works and fees pages | **Open the separate LOBY Stripe account and turn on Connect.** Outreach to 3–5 possible US MAGIC recipients (e.g. Psychedelic Medicine Coalition, MAPS, Healing Advocacy Fund, a veterans' psychedelic-therapy group) and 3–5 organizations with **unrelated, cross-party causes** | *Starry Dawn* artwork; MAGIC copy for a US audience (`04-positioning.md` §6) |
 | **Wed 16** | Campaign page; pledge flow with confirmation email and Turnstile; verify the email domain | Follow-ups; founder bios; draft the founder agreement with Stef | Review the campaign page |
 | **Thu 17** | Start-a-campaign form; ledger; content policy, privacy, terms and imprint; **Stripe Connect and checkout in test mode, switched off**; security checks | Book an hour with a **US nonprofit and campaign-finance lawyer**: platform registration states, the (c)(3)/(c)(4) rules, and the pledge and consent wording | Final art and copy |

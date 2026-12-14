@@ -80,6 +80,8 @@ Campaign volume needed each year to cover €1,500 a month of running costs plus
 
 ## Recommendation
 
+**Decided (14 Dec 2026): 5% up to $50k, 3% to $250k, 1% above, for the US launch.**
+
 - Launch at **5% falling to 1%**, card fees at cost, no default tips, and a public LOBY ledger that shows founder pay.
 - Treat the fee as what keeps LOBY honest and alive, not as your salary.
 - Pay yourselves from the *Starry Dawn* edition and services until LOBY reaches about €1.3–2.3m a year of campaign volume. That is roughly 3–6 average-size campaigns a month.
