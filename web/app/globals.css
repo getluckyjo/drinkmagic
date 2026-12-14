@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1a221f;
+  --lime: #c6f24a;
+  --paper: #f7f5ef;
+  --muted: #5b625f;
+  --rule: #d9d7cf;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-lime: var(--lime);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-lato);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-lato), system-ui, sans-serif;
+}
