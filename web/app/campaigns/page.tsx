@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CampaignCard } from "@/components/campaign-card";
+import { photos, PhotoBand } from "@/components/campaign-photos";
 import { ButtonLink, label, PageHeader, prose, SectionHead, wrap } from "@/components/ui";
 import { listCampaigns, listExamples } from "@/lib/data";
 
@@ -80,6 +81,9 @@ export default async function CampaignsPage() {
           ))}
         </ul>
       </section>
+      <PhotoBand photo={photos.immune} id="cause-heading" eyebrow="Any lawful cause" title="Your cause deserves a lobby.">
+        <p>Run by registered nonprofits, funded by the people who care, published line by line.</p>
+      </PhotoBand>
     </main>
   );
 }

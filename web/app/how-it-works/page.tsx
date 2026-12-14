@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { photos, PhotoBand } from "@/components/campaign-photos";
 import { ButtonLink, label, PageHeader, prose, SectionHead, wrap } from "@/components/ui";
 
 export const metadata: Metadata = { title: "How it works" };
@@ -156,6 +157,9 @@ export default function HowItWorks() {
           <Link href="/rules" className="font-semibold underline underline-offset-4">Read the full campaign rules</Link>
         </p>
       </section>
+      <PhotoBand photo={photos.embrace} id="together-heading" eyebrow="Together" title="Nobody does this alone.">
+        <p>Pool what you can with people who care about the same thing, and watch every dollar at work.</p>
+      </PhotoBand>
     </main>
   );
 }

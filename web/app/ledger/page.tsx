@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FeeCalculator } from "@/components/fee-calculator";
+import { photos, PhotoBand } from "@/components/campaign-photos";
 import { label, PageHeader, prose, SectionHead, wrap } from "@/components/ui";
 import { getLedger } from "@/lib/data";
 import { money } from "@/lib/format";
@@ -116,6 +117,9 @@ export default async function LedgerPage() {
           </p>
         )}
       </section>
+      <PhotoBand photo={photos.portrait} id="hide-heading" eyebrow="Accountability" title="Nothing to hide.">
+        <p>Every fee, every cost and every salary, published.</p>
+      </PhotoBand>
     </main>
   );
 }

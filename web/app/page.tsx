@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CampaignCard } from "@/components/campaign-card";
-import { CampaignPhotos } from "@/components/campaign-photos";
+import { photos, PhotoBand } from "@/components/campaign-photos";
 import { HeroVideo } from "@/components/hero-video";
 import { ButtonLink, display, label, prose, SectionHead, wrap } from "@/components/ui";
 import { getPlatformTotals, listCampaigns, listExamples } from "@/lib/data";
@@ -94,8 +94,13 @@ export default async function Home() {
         </div>
       </div>
 
-      {/* Photos */}
-      <CampaignPhotos />
+      {/* Photo */}
+      <PhotoBand photo={photos.signs} id="dream-heading" eyebrow="We have a dream" title="Ordinary people, out loud.">
+        <p>
+          Change starts with people who care enough to show up. LOBY lets them pay for the
+          professionals who carry that message into the rooms where decisions are made.
+        </p>
+      </PhotoBand>
 
       {/* Campaigns */}
       <section className={`${wrap} pt-16 sm:pt-24`} aria-labelledby="campaigns-heading">
@@ -190,6 +195,16 @@ export default async function Home() {
           </tbody>
         </table>
       </section>
+
+      {/* Photo */}
+      <div className="mt-16 sm:mt-24">
+        <PhotoBand photo={photos.imagine} id="imagine-heading" eyebrow="Imagine" title="Small gifts. Real pressure.">
+          <p>
+            A few dollars from many people buys research, legal work and lobbyists: the same tools
+            the powerful have always used.
+          </p>
+        </PhotoBand>
+      </div>
 
       {/* Ledger teaser */}
       <section className={`${wrap} py-16 sm:py-24`}>

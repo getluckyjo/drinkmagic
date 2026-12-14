@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApplicationForm } from "@/components/application-form";
+import { photos, PhotoBand } from "@/components/campaign-photos";
 import { label, PageHeader, prose, wrap } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Run a campaign" };
@@ -58,6 +59,12 @@ export default function StartPage() {
           </div>
         </div>
       </section>
+
+      <div className="mb-16">
+        <PhotoBand photo={photos.bubbles} id="supporters-heading" eyebrow="For nonprofits" title="Give your supporters a way in.">
+          <p>People already care about your cause. LOBY turns that care into funded, accountable advocacy.</p>
+        </PhotoBand>
+      </div>
 
       <section className={`${wrap} pb-24`} aria-labelledby="apply-heading">
         <h2 id="apply-heading" className="font-display text-5xl font-extrabold uppercase leading-[0.9]">
