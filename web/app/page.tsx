@@ -44,7 +44,7 @@ export default async function Home() {
           <div className="lg:col-span-7">
             <p className={label}>Influence is not just for the powerful.</p>
             <h1 className={`${display} mt-6 text-[clamp(64px,10vw,150px)] leading-[0.84] tracking-[-0.03em]`}>
-              Now you can
+              You can
               <br />
               make a
               <br />
