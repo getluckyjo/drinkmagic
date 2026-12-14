@@ -11,3 +11,8 @@ export type ConfirmState =
   | { status: "idle" }
   | { status: "error"; message: string }
   | { status: "confirmed"; campaignTitle: string; campaignSlug: string; amountCents: number };
+
+export type ApplicationState =
+  | { status: "idle" }
+  | { status: "error"; message: string; fieldErrors: FieldErrors; values: Record<string, string> }
+  | { status: "received"; preview: boolean; email: string };
