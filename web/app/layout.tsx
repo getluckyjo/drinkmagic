@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const display = Barlow_Condensed({
@@ -20,7 +22,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LOBY · Lobbying for the people",
+  title: { default: "LOBY · Lobbying for the people", template: "%s · LOBY" },
   description:
     "The people need a lobby, too. Pool small contributions to fund professional, lawful advocacy for the issues you believe in, and see where the money goes.",
   robots: { index: false, follow: false },
@@ -32,7 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
