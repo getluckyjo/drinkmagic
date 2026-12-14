@@ -26,8 +26,9 @@ Example campaigns stay in preview mode even after a database is linked; real cam
 ## Linking Supabase
 
 1. Create a Supabase project (US East for US users).
-2. Apply the schema: paste `supabase/migrations/20261214120000_loby_init.sql` into the SQL editor and run it,
-   or run `supabase db push` with the Supabase CLI linked to the project.
+2. Apply the schema: paste each file in `supabase/migrations/` into the SQL editor and run them in
+   order (`20261214120000_loby_init.sql`, then `20261214160000_hardening.sql`), or run `supabase db push`
+   with the Supabase CLI linked to the project.
 3. In Vercel (Project → Settings → Environment Variables) set the variables below for Production and Preview,
    then redeploy.
 
@@ -44,6 +45,7 @@ Example campaigns stay in preview mode even after a database is linked; real cam
 | `TURNSTILE_SECRET_KEY` | recommended | Server check for Turnstile. Without it, the check is skipped |
 | `PLATFORM_REGISTERED_STATES` | no | Comma list, e.g. `CA,HI`. See below |
 | `NEXT_PUBLIC_SITE_URL` | no | Base URL for links in emails. Defaults to the Vercel production URL |
+| `CRON_SECRET` | yes, with Supabase | Any long random string. Vercel Cron sends it to the daily clean-up job; without it the job refuses to run |
 
 The site switches out of preview mode only when the URL, publishable key and secret key are all set.
 
@@ -56,6 +58,25 @@ The site switches out of preview mode only when the URL, publishable key and sec
 - Campaign totals (`raised_cents`, `backer_count`) are kept by a trigger and count **confirmed,
   uncancelled** pledges only.
 - Tested against Postgres 16 with Supabase-style roles before commit.
+
+## Hardening
+
+- **Rate limits.** Per visitor and form: 10 pledges per 10 minutes, 20 confirmations per 10 minutes,
+  5 applications per hour (`lib/rate-window.ts`). With Supabase linked the count is shared across
+  servers (`hit_rate_limit`); before that it is per server. Only a salted hash of the address is stored.
+- **Security headers** in `next.config.ts`: a content security policy that allows only this site and
+  Cloudflare Turnstile (plus Vercel's comment toolbar on preview deployments), HSTS, no framing,
+  no sniffing, a strict referrer policy and no camera, microphone or location access.
+- **Daily clean-up** (`app/api/cron/cleanup`, scheduled in `vercel.json` for 09:17 UTC): deletes pledges
+  not confirmed within 30 days of the backer last submitting them, backers left with no pledges who
+  never confirmed an email (with their email log), and rate-limit rows older than a day. This is the
+  30-day promise in the privacy notice.
+- **Server errors** are logged as one JSON line starting `[server-error]` (`instrumentation.ts`), without
+  query strings, since confirmation links carry tokens. Search for it in Vercel's logs; a hosted error
+  tracker can hook in at the same place.
+- **Accessibility**: axe (WCAG 2.1 AA) reports no issues on any page, including form error states, and
+  every control is reachable by keyboard with a visible focus ring. Labels on signal orange were 4.1:1,
+  so badges are now ink text in an orange frame.
 
 ## The California and Hawaii gate
 
