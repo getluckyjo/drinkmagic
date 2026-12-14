@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { CampaignCard } from "@/components/campaign-card";
 import { photos, PhotoBand } from "@/components/campaign-photos";
-import { ButtonLink, label, PageHeader, prose, SectionHead, wrap } from "@/components/ui";
+import { Icon, type IconName } from "@/components/icons";
+import { ButtonLink, display, label, PageHeader, prose, SectionHead, wrap } from "@/components/ui";
 import { listCampaigns, listExamples } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Campaigns" };
+
+const checks: { icon: IconName; title: string; body: string }[] = [
+  { icon: "checks", title: "IRS status", body: "A registered 501(c)(3) or 501(c)(4) in good standing." },
+  { icon: "scale", title: "State registration", body: "Registered to raise money in the states that require it." },
+  { icon: "build", title: "A clear plan", body: "Who does the work, what it costs and when it happens." },
+  { icon: "agree", title: "Signed and public", body: "Terms agreed in writing. Budget and milestones published." },
+];
 
 export default async function CampaignsPage() {
   const campaigns = await listCampaigns();
@@ -33,14 +41,37 @@ export default async function CampaignsPage() {
             ))}
           </ul>
         ) : (
-          <div className="grid gap-6 border-t border-ink pt-10 lg:grid-cols-12">
-            <p className={`${prose} lg:col-span-7`}>
-              We&rsquo;re vetting the first organizations now: their IRS status, their state
-              registration, and their plan. Campaigns appear here once a nonprofit has agreed in
-              writing and its budget and milestones are public.
+          <div className="border-t border-ink pt-10">
+            <p className={label}>Coming soon</p>
+            <h3 className={`${display} mt-3 text-4xl sm:text-5xl`}>Four checks before launch.</h3>
+            <p className={`${prose} mt-4 max-w-2xl`}>
+              We&rsquo;re vetting the first organizations now. A campaign appears here only when all
+              four are done.
             </p>
-            <div className="lg:col-span-5 lg:text-right">
-              <ButtonLink href="/start">Apply to run a campaign</ButtonLink>
+            <ol className="mt-10 grid gap-px border-2 border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
+              {checks.map((c, i) => (
+                <li key={c.title} className="flex flex-col gap-4 bg-paper p-6">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-ink text-paper">
+                    <Icon name={c.icon} />
+                  </span>
+                  <div>
+                    <p className={`${label} text-muted`}>Check 0{i + 1}</p>
+                    <h4 className="mt-1 text-xl font-semibold">{c.title}</h4>
+                    <p className="mt-1 text-[16px] leading-[1.5]">{c.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-col gap-6 bg-ink p-6 text-paper sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-signal text-paper">
+                  <Icon name="megaphone" />
+                </span>
+                <p className="text-xl font-semibold">Run a nonprofit with a cause to fund?</p>
+              </div>
+              <ButtonLink href="/start" variant="solid-light">
+                Apply to run a campaign
+              </ButtonLink>
             </div>
           </div>
         )}
