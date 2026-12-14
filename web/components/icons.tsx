@@ -86,6 +86,50 @@ const shapes: Record<string, ReactNode> = {
       <path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.5 15.5L21 21" />
+    </>
+  ),
+  heart: <path d="M12 20s-8-4.5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.5 12 20 12 20z" />,
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" />
+      <path d="M3 6l9 7 9-7" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="3" y="8" width="18" height="4" />
+      <path d="M5 12v9h14v-9M12 8v13" />
+      <path d="M12 8C10 4 6.5 4.5 7.5 7c.4 1 2.5 1 4.5 1zM12 8c2-4 5.5-3.5 4.5-1-.4 1-2.5 1-4.5 1z" />
+    </>
+  ),
+  pause: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M10 9v6M14 9v6" />
+    </>
+  ),
+  refund: (
+    <>
+      <path d="M4 9h12a4 4 0 0 1 0 8H9" />
+      <path d="M8 5L4 9l4 4" />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M3 21h18" />
+      <path d="M6 17v-5M11 17V7M16 17v-8M21 17V4" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof shapes;
