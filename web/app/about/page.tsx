@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos, PhotoPair } from "@/components/campaign-photos";
 import { DocSections } from "@/components/doc-page";
 import { PageHeader } from "@/components/ui";
 
@@ -57,6 +58,7 @@ export default function AboutPage() {
   return (
     <main id="main" className="flex-1">
       <PageHeader eyebrow="About" title="Lobbying for the people." />
+      <PhotoPair left={photos.standing} right={photos.bubbles} />
       <DocSections sections={sections} />
     </main>
   );
