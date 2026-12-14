@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CampaignCard } from "@/components/campaign-card";
+import { HeroVideo } from "@/components/hero-video";
 import { ButtonLink, display, label, prose, SectionHead, wrap } from "@/components/ui";
 import { getPlatformTotals, listCampaigns, listExamples } from "@/lib/data";
 import { money } from "@/lib/format";
@@ -36,49 +37,52 @@ export default async function Home() {
   return (
     <main id="main" className="flex-1">
       {/* Hero */}
-      <section className={`${wrap} grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-8`}>
-        <div className="lg:col-span-7">
-          <p className={label}>Influence is not just for the powerful.</p>
-          <h1 className={`${display} mt-6 text-[clamp(64px,10vw,150px)] leading-[0.84] tracking-[-0.03em]`}>
-            The people
-            <br />
-            need a
-            <br />
-            lobby, too.
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-[1.55] sm:text-[19px]">
-            Pool small contributions to fund professional, lawful advocacy for the issues you believe
-            in. See where the money goes.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/campaigns">
-              See the campaigns <span aria-hidden="true">→</span>
-            </ButtonLink>
-            <ButtonLink href="/how-it-works" variant="outline">
-              How it works
-            </ButtonLink>
+      <section className="relative isolate">
+        <HeroVideo />
+        <div className={`${wrap} grid gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-12 lg:gap-8`}>
+          <div className="lg:col-span-7">
+            <p className={label}>Influence is not just for the powerful.</p>
+            <h1 className={`${display} mt-6 text-[clamp(64px,10vw,150px)] leading-[0.84] tracking-[-0.03em]`}>
+              The people
+              <br />
+              need a
+              <br />
+              lobby, too.
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-[1.55] sm:text-[19px]">
+              Pool small contributions to fund professional, lawful advocacy for the issues you believe
+              in. See where the money goes.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/campaigns">
+                See the campaigns <span aria-hidden="true">→</span>
+              </ButtonLink>
+              <ButtonLink href="/how-it-works" variant="outline">
+                How it works
+              </ButtonLink>
+            </div>
           </div>
-        </div>
 
-        <aside
-          aria-label="The LOBY manifesto"
-          className="self-center border-2 border-ink p-6 lg:col-span-5 lg:-rotate-2"
-        >
-          <p className={label}>LOBY / Lobbying for the people</p>
-          <ul className={`${display} mt-4 text-[clamp(40px,5vw,64px)]`}>
-            <li className="border-t border-ink py-4">Your money.</li>
-            <li className="border-t border-ink py-4">Your cause.</li>
-            <li className="flex items-center justify-between gap-4 border-t border-ink py-4">
-              Your voice.
-              <span aria-hidden="true" className="h-4 w-12 shrink-0 bg-signal" />
-            </li>
-          </ul>
-          <p className={`${label} border-t border-ink pt-4`}>
-            {totals && totals.confirmedBackers > 0
-              ? `${totals.confirmedBackers.toLocaleString("en-US")} backers · ${money(totals.pledgedCents)} pledged`
-              : "Collective power. Public accountability."}
-          </p>
-        </aside>
+          <aside
+            aria-label="The LOBY manifesto"
+            className="self-center border-2 border-ink p-6 lg:col-span-5 lg:-rotate-2"
+          >
+            <p className={label}>LOBY / Lobbying for the people</p>
+            <ul className={`${display} mt-4 text-[clamp(40px,5vw,64px)]`}>
+              <li className="border-t border-ink py-4">Your money.</li>
+              <li className="border-t border-ink py-4">Your cause.</li>
+              <li className="flex items-center justify-between gap-4 border-t border-ink py-4">
+                Your voice.
+                <span aria-hidden="true" className="h-4 w-12 shrink-0 bg-signal" />
+              </li>
+            </ul>
+            <p className={`${label} border-t border-ink pt-4`}>
+              {totals && totals.confirmedBackers > 0
+                ? `${totals.confirmedBackers.toLocaleString("en-US")} backers · ${money(totals.pledgedCents)} pledged`
+                : "Collective power. Public accountability."}
+            </p>
+          </aside>
+        </div>
       </section>
 
       {/* Strip */}
