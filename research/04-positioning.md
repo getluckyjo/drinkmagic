@@ -19,9 +19,7 @@ The big picture: in late 2026 the world is warming to psilocybin as **supervised
 - **UC Berkeley** (fielded 2025, summarised May 2026): support for regulated therapy is rising, while decriminalisation is flat at about 25%. Only about 20% call psychedelics safer than alcohol or tobacco; 34% say supervised use would be safe ([UC](https://www.universityofcalifornia.edu/news/5-big-takeaways-2025-uc-berkeley-psychedelics-survey)).
 
 **Policy: momentum is medical and supervised.**
-- **US federal:**
-  - An April 2026 executive order told agencies to speed up research and "Right to Try" access ([White House](https://www.whitehouse.gov/releases/2026/04/president-trumps-landmark-order-advances-breakthrough-mental-health-treatments-delivering-new-hope-to-veterans/)), and the FDA then fast-tracked three programmes ([Scientific American](https://www.scientificamerican.com/article/rfk-jr-puts-psychedelics-on-fast-track-to-fda-review-and-approval/)).
-  - Compass Pathways completed its FDA application for psilocybin in treatment-resistant depression on 9 Nov 2026. It expects to launch in the first half of 2027, subject to FDA approval and DEA rescheduling ([Compass](https://ir.compasspathways.com/News--Events-/news/news-details/2026/Compass-Pathways-Completes-COMP360-Psilocybin-New-Drug-Application-to-U-S--FDA-for-Treatment-Resistant-Depression/default.aspx)). There has been no FDA decision yet.
+- **US federal:** an April 2026 executive order told agencies to speed up research and "Right to Try" access ([White House](https://www.whitehouse.gov/releases/2026/04/president-trumps-landmark-order-advances-breakthrough-mental-health-treatments-delivering-new-hope-to-veterans/)), and the FDA fast-tracked three programmes ([Scientific American](https://www.scientificamerican.com/article/rfk-jr-puts-psychedelics-on-fast-track-to-fda-review-and-approval/)). On 9 Nov 2026 Compass Pathways completed its FDA application for psilocybin in treatment-resistant depression. It targets launch in H1 2027, subject to approval and DEA rescheduling ([Compass](https://ir.compasspathways.com/News--Events-/news/news-details/2026/Compass-Pathways-Completes-COMP360-Psilocybin-New-Drug-Application-to-U-S--FDA-for-Treatment-Resistant-Depression/default.aspx)); no decision yet.
 - **Oregon:** about a third of licensed service centres have closed, and regulators propose doubling fees ([OPB](https://opb.org/article/2026/01/22/think-out-loud-oregon-licensed-psilocybin), [JPR](https://www.ijpr.org/health-and-medicine/2026-07-06/i-dont-think-the-industry-can-survive-this-oregon-regulators-propose-steep-psilocybin-fee-hikes)).
 - **Europe:**
   - Czech doctors have been able to prescribe and administer psilocybin for defined types of depression since 1 Jan 2026 ([France 24](https://www.france24.com/en/live-news/20251210-czechs-greenlight-magic-mushroom-use-from-2026)). Germany runs a compassionate-use programme ([Drug Science](https://www.drugscience.org.uk/psilocybin-regulation-2026)).
@@ -56,7 +54,7 @@ The big picture: in late 2026 the world is warming to psilocybin as **supervised
 
 | Claim on the page | Verdict | Evidence |
 |---|---|---|
-| "Vincent van Gogh did not suffer from mental illness" | **False** | The museum calls the ear incident "Vincent's first major mental breakdown. More of these attacks would follow" ([VGM](https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/van-goghs-illness)). Its FAQ lists proposed diagnoses and Dr Peyron's diagnosis of epilepsy ([VGM FAQ](https://www.vangoghmuseum.nl/en/art-and-stories/vincent-van-gogh-faq/what-illness-did-van-gogh-suffer-from)). Its 2016 exhibition and symposium *On the Verge of Insanity: Van Gogh and his Illness* were about exactly this ([VGM](https://www.vangoghmuseum.nl/en/about/knowledge-and-research/symposia/symposium-on-the-verge-of-insanity)). MoMA says he was "seeking reprieve from his mental illnesses" ([MoMA](https://www.moma.org/collection/works/79802)). Vincent himself wrote of "this accursed disease" ([artnet](https://news.artnet.com/art-world/vincent-van-gogh-exhibition-psychiatric-illness-552941)). |
+| "Vincent van Gogh did not suffer from mental illness" | **False** | The museum: the ear incident was "Vincent's first major mental breakdown. More of these attacks would follow" ([VGM](https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/van-goghs-illness)); his doctor diagnosed a form of epilepsy ([VGM FAQ](https://www.vangoghmuseum.nl/en/art-and-stories/vincent-van-gogh-faq/what-illness-did-van-gogh-suffer-from)). The museum devoted its 2016 show and symposium *On the Verge of Insanity: Van Gogh and his Illness* to it ([VGM](https://www.vangoghmuseum.nl/en/about/knowledge-and-research/symposia/symposium-on-the-verge-of-insanity)). MoMA: "seeking reprieve from his mental illnesses" ([MoMA](https://www.moma.org/collection/works/79802)). Vincent wrote of "this accursed disease" ([artnet](https://news.artnet.com/art-world/vincent-van-gogh-exhibition-psychiatric-illness-552941)). |
 | "Sold one painting in his lifetime" | **Myth** | The museum says "more than a couple": to Julien Tanguy, to a London gallery via Theo, and *The Red Vineyard* to Anna Boch ([VGM FAQ](https://www.vangoghmuseum.nl/en/art-and-stories/vincent-van-gogh-faq/how-many-paintings-did-vincent-sell-during-his-lifetime)). |
 | "His only patron was his brother" | **Inaccurate** | His uncle Cor commissioned 19 cityscapes (same FAQ). |
 | "Painted from inside a locked asylum, through a barred window" | **Overstated** | He "had himself voluntarily admitted" ([VGM](https://vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/south-of-france)). The view from his window inspired the painting, but he painted it "in several sessions during the day" ([MoMA](https://www.moma.org/collection/works/79802)). |
@@ -70,7 +68,7 @@ The big picture: in late 2026 the world is warming to psilocybin as **supervised
   - "A dawn that came too late for Vincent" implies a psilocybin drink could have saved a man who died by suicide ([artnet](https://news.artnet.com/art-world/story-only-known-painting-van-gogh-sold-2432275)): an unprovable medical claim built on a real death. WHO's 2023 suicide-communication guidance stresses stories of recovery ([WHO](https://who.int/publications/i/item/9789240076846)).
 - **Regulatory.** "Infused for nervous system regulation" reads as a health claim, and EU food law allows only authorised claims ([EUR-Lex 432/2012](https://eur-lex.europa.eu/eli/reg/2012/432/2025-08-20/eng)). A lawyer must confirm.
 
-**How to keep the poetry.** Keep night-to-dawn, but move the subject from curing Vincent to better care for everyone. The museum's framing, that he kept working despite his illness, is more moving than denying the illness. See rewrite B in section 6.
+**How to keep the poetry.** Keep night-to-dawn, but move the subject from curing Vincent to better care for everyone. The museum's framing, that he kept working despite his illness, is more moving than denial. See rewrite B in section 6.
 
 ## 3. The Van Gogh Museum collaboration
 
@@ -83,29 +81,28 @@ The big picture: in late 2026 the world is warming to psilocybin as **supervised
 
 **A respectful approach.**
 1. **Today:** remove the museum from the collaborator line, delete "generous patron" and fix the facts about Vincent.
-2. **Write to the museum:** Stefan writes in Dutch via the museum's [licensing contact form](https://www.vangoghmuseum.nl/en/about/collaborate/van-gogh-museum-brand-licenses/contact-form-brand-licenses). Lead with the story (art and access to care), say plainly that nothing is sold as a drink, and say where the money goes. Ask for a conversation, not a logo.
-3. **Prepare a version without psilocybin**, such as a numbered art edition supporting research on art and mental health. That is the only version that fits the museum's categories.
+2. **Write to the museum:** Stefan writes in Dutch via the [licensing contact form](https://www.vangoghmuseum.nl/en/about/collaborate/van-gogh-museum-brand-licenses/contact-form-brand-licenses). Lead with the story (art and access to care), say plainly that nothing is sold as a drink and where the money goes, and ask for a conversation, not a logo.
+3. **Prepare a version without psilocybin**, such as an art edition supporting art-and-mental-health research. Only that fits the museum's categories.
 4. **Never imply affiliation before a contract is signed.** Falsely claiming endorsement by a body is on the EU's blacklist of unfair commercial practices (Annex I, point 4; [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2005/29/oj)). A lawyer must confirm.
 
 **Interim wording:** "Inspired by Vincent van Gogh's *The Starry Night* (1889, The Museum of Modern Art, New York). Made in Vincent's honour, not in his name. Not affiliated with or endorsed by the Van Gogh Museum or MoMA."
 
 ## 4. Branding review
 
-**MAGIC as a name.**
-- It is memorable and emotional.
-- But it is slang for the illegal product; RAND's own headline says "magic" mushrooms ([RAND](https://www.rand.org/news/press/2026/02/nearly-one-in-four-americans-support-legal-use-of-psilocybin.html)). That invites scrutiny from ad platforms and payment providers.
-- It is a generic word, so it is nearly impossible to find in search.
-- It is crowded in drinks: MAGICMIND is registered for beverages (US Reg. 6081494; [Justia](https://trademark.justia.com/884/20/magicmind-88420367.html)), and MAGIC WATER and MAGICBEV have been filed for carbonated and sparkling water ([Justia](https://trademarks.justia.com/owners/magic-water-drinks-llc-4394109), [Justia](https://trademarks.justia.com/owners/magic-bev-4984552)).
+**MAGIC as a name.** It is memorable and emotional, but:
+- It is slang for the illegal product; even RAND's headline says "magic" mushrooms ([RAND](https://www.rand.org/news/press/2026/02/nearly-one-in-four-americans-support-legal-use-of-psilocybin.html)). That invites ad-platform and payment-provider scrutiny.
+- It is a generic word, so it is nearly unsearchable.
+- It is crowded in drinks: MAGICMIND is registered for beverages (US Reg. 6081494; [Justia](https://trademark.justia.com/884/20/magicmind-88420367.html)), and MAGIC WATER and MAGICBEV have been filed for sparkling and carbonated drinks ([Justia](https://trademarks.justia.com/owners/magic-water-drinks-llc-4394109), [Justia](https://trademarks.justia.com/owners/magic-bev-4984552)).
 
-**Verdict:** keep MAGIC as the *campaign* name and make **Starry Dawn** the ownable name of the artwork. Run a trademark clearance search.
+**Verdict:** keep MAGIC as the *campaign* name and make **Starry Dawn** the ownable name of the artwork, after a clearance search.
 
-**"This is not a drink."** This is the best line on the page. It echoes Magritte's *The Treachery of Images* (1929, [LACMA](https://collections.lacma.org/node/239578)), and it is literally true of a pre-order. But the next sentence sells "the first psilocybin beverage in the world… a functional drink for mental-wellness". Keep the headline and cut the drink claims.
+**"This is not a drink."** The best line on the page. It echoes Magritte's *The Treachery of Images* (1929, [LACMA](https://collections.lacma.org/node/239578)) and is literally true of a pre-order, but the next sentence sells "the first psilocybin beverage in the world". Keep the headline and cut the drink claims.
 
-**"Buy into your future."** It has rhythm, but "buy into" is investment language. Next to "55,5% of profit", on a pre-order whose delivery depends on laws nobody controls, it reads as a speculative promise. Use the line already on the page: **"Pre-order the future."**
+**"Buy into your future."** "Buy into" is investment language. Next to "55,5% of profit", on a pre-order that depends on laws nobody controls, it reads as a speculative promise. Use the page's other line: **"Pre-order the future."**
 
-**The 333 ml slim can.** It is distinctive, and 333 will read as a wink to the wellness crowd (my read). But a slim can of sparkling water is the visual code of the THC seltzers banned three days ago. Consider selling a sealed, numbered, empty art can with a certificate. That would make "This is not a drink" literally true (a lawyer must confirm).
+**The 333 ml slim can.** It is distinctive, and 333 winks at the wellness crowd (my read). But a slim can of sparkling water is the visual code of the THC seltzers banned three days ago. Consider a sealed, numbered, empty art can with a certificate, which makes "This is not a drink" literally true (a lawyer must confirm).
 
-**The hidden risk: activation.** Every emerging legal pathway is clinical. In Czechia, doctors administer psilocybin ([Drug Science](https://www.drugscience.org.uk/psilocybin-regulation-2026)), and even supporters prefer medical settings ([RAND](https://www.rand.org/news/press/2026/02/nearly-one-in-four-americans-support-legal-use-of-psilocybin.html)). A retail psilocybin soda may never be legal anywhere, so an open-ended "activates the day…" promise will erode trust. Add an end date and a fallback: the buyer keeps the artwork, or gets a refund. A lawyer must confirm the consumer-law rules on pre-payment.
+**The hidden risk: activation.** Every emerging legal pathway is clinical: in Czechia doctors administer psilocybin ([Drug Science](https://www.drugscience.org.uk/psilocybin-regulation-2026)), and even supporters prefer medical settings ([RAND](https://www.rand.org/news/press/2026/02/nearly-one-in-four-americans-support-legal-use-of-psilocybin.html)). A psilocybin soda sold in shops may never be legal anywhere, so the open-ended "activates the day…" promise will erode trust. Add an end date and a fallback (keep the artwork, or a refund); a lawyer must confirm the pre-payment rules.
 
 **Do the two visual identities fit?** MAGIC's painterly pink luxury and LOBY's lime-on-black civic tech don't match, and they don't need to: campaigns on Kickstarter don't look like Kickstarter. The real problem is strategic.
 - LOBY promises to be "politically independent", yet its only campaign is a psychedelic product with unverified claims, so LOBY looks like MAGIC's vehicle.
@@ -116,14 +113,14 @@ The big picture: in late 2026 the world is warming to psilocybin as **supervised
 
 ## 5. Positioning for LOBY
 
-**"Democratising influence."** Right idea, wrong noun. In 2026, influence is what voters want to cut: lobbyists are the least-trusted profession, and 88% back lobbying bans. The line can sound like "more lobbying, for everyone", or like influencer marketing.
+**"Democratising influence."** Right idea, wrong noun. In 2026 influence is what voters want to cut (lobbyists are the least-trusted profession; 88% back lobbying bans). The line can read as "more lobbying for everyone", or as influencer marketing.
 
-**The comparison table** is clear, but it measures LOBY against platforms people like, and "advocacy" is jargon. It also skips the real comparables:
-- CrowdJustice crowdfunds legal cases in the UK ([CrowdJustice](https://www.crowdjustice.com/hello/)).
+**The comparison table** is clear, but it measures LOBY against platforms people like, uses the jargon word "advocacy", and skips the real comparables:
+- CrowdJustice crowdfunds UK legal cases ([CrowdJustice](https://www.crowdjustice.com/hello/)).
 - Crowdpac, a political crowdfunding platform, closed in 2019 after funding trouble and a backlash over perceived partisanship ([Ballotpedia](https://ballotpedia.org/Crowdpac)). That is a warning for LOBY.
 - The Good Lobby trains "citizen lobbyists" ([Ashoka](https://www.ashoka.org/en/fellow/alberto-alemanno)).
 
-LOBY's real edge is a funded plan with named targets, milestones and public receipts. A better punchline: *"Change.org gets a signature. GoFundMe gets sympathy. Kickstarter gets a product. LOBY gets a plan funded, with every euro and milestone public."*
+LOBY's real edge is a funded plan with targets, milestones and public receipts. A better punchline: *"Change.org gets a signature. GoFundMe gets sympathy. Kickstarter gets a product. LOBY gets a plan funded, every euro public."*
 
 **Alternative lines.**
 1. **"Lobbying, in public."** Takes the dirty word and attaches the thing voters want: transparency. My pick.
@@ -131,21 +128,21 @@ LOBY's real edge is a funded plan with named targets, milestones and public rece
 3. Keep **"Don't just sign a petition. Fund a movement."** as the call to action on campaign pages.
 
 **Who funds first.**
-1. **Organised groups that have hit the limits of petitions.** The PsychedeliCare network, for example, says it has 32 associations in 18 countries ([PsychedeliCare](https://www.psychedelicare.eu/2025/01/launch-of-the-psychedelicare-initiative-a-european-citizens-call-to-transform-mental-healthcare-in-europe/)).
-2. **People with lived experience of treatment-resistant conditions, and their families.** Support for regulated access is highest for these conditions ([UC](https://www.universityofcalifornia.edu/news/5-big-takeaways-2025-uc-berkeley-psychedelics-survey)).
-3. **Stefan's and Johannes's networks of creators and founders,** for the first 100 committed backers.
+1. **Organised groups that have hit the limits of petitions**, such as the PsychedeliCare network, which says it spans 32 associations in 18 countries ([PsychedeliCare](https://www.psychedelicare.eu/2025/01/launch-of-the-psychedelicare-initiative-a-european-citizens-call-to-transform-mental-healthcare-in-europe/)).
+2. **People with lived experience of treatment-resistant conditions, and their families**, the group for whom support for regulated access is highest ([UC](https://www.universityofcalifornia.edu/news/5-big-takeaways-2025-uc-berkeley-psychedelics-survey)).
+3. **Stefan's and Johannes's creator and founder networks**, for the first 100 backers.
 4. **Later, good-government donors across party lines.**
 
 ## 6. Recommended positioning
 
-**MAGIC.** For adults who believe mental-health care should catch up with the science, MAGIC is Starry Dawn: a numbered art edition that turns a pre-order into a public vote and funds the campaign for safe, legal, supervised access to psilocybin therapy. Unlike wellness drinks that sell a feeling today, MAGIC sells nothing to drink today. It is made in Vincent's honour, not in his name. 55.5% of profit goes to named advocacy partners, with every euro published on LOBY.
+**MAGIC.** For adults who believe mental-health care should catch up with the science, MAGIC is Starry Dawn: a numbered art edition that turns a pre-order into a public vote for safe, legal, supervised access to psilocybin therapy. Unlike wellness drinks that sell a feeling today, MAGIC sells nothing to drink today. It is made in Vincent's honour, not in his name, and 55.5% of profit funds named advocacy partners, published on LOBY.
 - **Pillars:**
   1. Art with a purpose (night to dawn).
   2. Access, not escape: supervised, evidence-led and legal; nothing is poured until the law allows it.
   3. Open books: 55.5%, named recipients, a public ledger.
 - **Avoid:** magic mushrooms, trip, dose, microdose, high, infused, engineered, nervous system, neurological, cure, heal, treatment, "first in the world", Van Gogh Museum, patron, asylum used as glamour, "too late for Vincent", invest, buy into, returns.
 
-**LOBY.** For citizens tired of insiders writing the rules, LOBY is the crowdfunding platform that turns a cause into a funded, professional plan to change a law. It pays for research, legal work and lawful advocacy, with a named target, a public budget and milestone payouts. Petitions collect signatures and donation pages collect sympathy; LOBY funds the work that moves decisions, and shows every euro.
+**LOBY.** For citizens tired of insiders writing the rules, LOBY is the crowdfunding platform that turns a cause into a funded, professional plan to change a law: research, legal work and lawful advocacy, with a named target, a public budget and milestone payouts. Petitions collect signatures; LOBY funds the work that moves decisions, and shows every euro.
 - **Pillars:**
   1. A plan, not a petition.
   2. Lobbying, in public: every euro, milestone and meeting disclosed.
@@ -169,4 +166,4 @@ LOBY's real edge is a funded plan with named targets, milestones and public rece
 >
 > *After:* "MAGIC is made by entrepreneur Johannes le Roux, creator of the first 0.0% gin and tonic, and artist Stefan Gerard, founder of the New Renaissance Foundation: a fund for the rent, the breath and the pre-market years of independent artists, the patron Vincent never had. Inspired by *The Starry Night* (1889, MoMA, New York). Made in Vincent's honour, not in his name; not affiliated with the Van Gogh Museum. 55.5% of profit goes to [named organisations], tracked publicly on LOBY. Pre-order the future."
 
-The "first 0.0% gin and tonic" claim comes from the brief and is **unverified** here, so keep proof on file. Name the "global consortium" before launch, because an unnamed beneficiary undercuts the open-books pillar.
+The "first 0.0% gin and tonic" claim comes from the brief and is **unverified** here; keep proof on file. Name the "global consortium" before launch: an unnamed beneficiary undercuts the open-books pillar.
