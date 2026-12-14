@@ -13,9 +13,11 @@ Week of Monday 14 – Sunday 20 December 2026. It builds on `research/05-summary
 | Organisations asking to run a campaign | 3 or more |
 
 **Why pledges and not payments this week:**
-- Real payments need a company (the BV).
-- Stripe treats crowdfunding as a restricted business that needs approval.
-- The recipients have to be signed up as connected accounts.
+- Johannes's US LLC and Stripe account remove the need to wait for a Dutch BV (see the update below).
+- But Stripe treats crowdfunding as a restricted business that needs approval.
+- And each recipient has to agree and be signed up as a connected account.
+
+Neither happens in five days. So this week is pledges, payments are built in test mode alongside, and real gifts can go live at the January launch if Stripe approves.
 
 None of that fits in a week. Pledges cost nothing to build safely, and later each pledger gets one email: "Your campaign is live. Turn your pledge into a gift."
 
@@ -33,6 +35,27 @@ None of that fits in a week. Pledges cost nothing to build safely, and later eac
 - Anything that sells or promotes a psilocybin product.
 - User accounts, comments, campaign self-service and an admin interface. In week one, campaigns are edited in Supabase's table editor.
 - A Dutch-language version (January).
+
+## Update 14 Dec: running LOBY through Johannes's US LLC and Stripe
+
+**What changes for the better**
+- **No need to wait for a Dutch BV.** The LLC can run LOBY and sign the Stripe agreement now.
+- **Stripe can pay EU and UK recipients.** Stripe Connect lets a US platform pay connected accounts in the US, UK, EEA, Canada and Switzerland. Cross-border payouts cost from 0.25% of payout volume ([Stripe](https://docs.stripe.com/connect/connect-cross-border-payouts); [pricing](https://stripe.com/connect/pricing)). PAREA, OPEN Foundation and Drug Science can all be paid directly.
+- **Charitable fundraising is supported on US Stripe accounts,** which it is not for Dutch accounts (03).
+
+**What to do differently**
+1. **Open a separate Stripe account for LOBY under the LLC.** Don't add it to the account the LLC already uses. If Stripe reviews or freezes LOBY as a restricted business, or a campaign draws disputes, the hold would hit your existing business's money too. Use one login with two accounts, each with its own business description and bank payout.
+2. **Describe it exactly:** "Donation-based crowdfunding for lawful advocacy campaigns by vetted organisations. No rewards, no products, funds paid directly to recipients via Connect." Ask Stripe for crowdfunding approval on day one; it can take time.
+3. **South Africa is not on Stripe's cross-border list.** An SA legal fund can't be paid through Connect directly. Route it through a UK or EU partner organisation, or leave it until later.
+4. **Take the fee from the gift, not on top of it.** LOBY's fee is then charged to the campaign, not the donor, which should keep it business-to-business for VAT and sales tax. Your accountant should confirm, and also how the fees count as LLC income.
+
+**New compliance items from being a US company**
+- **California.** A "charitable fundraising platform" must register with the Attorney General (Form PL-1) *before* enabling solicitations for charities from California ([CA AG](https://oag.ca.gov/charities/pl); [AB 488](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB488)). The beta has no payments, so this isn't urgent yet. Before real gifts go live, either register or block California donors to charity campaigns. Check other states with a US lawyer.
+- **No US ballot-measure campaigns.** Foreign money is banned in 25 states (01), and many donors will be foreign. Stay off US ballot measures.
+- **GDPR still applies, plus one extra step.** A company outside the EU that targets EU users and processes political-opinion data needs an **EU representative** (GDPR art. 27). The exemption covers only occasional processing with no large-scale special-category data ([art. 27](https://gdpr-info.eu/art-27-gdpr/)). Appoint one before the January launch: a paid representative service, or Stef's future Dutch entity. Keep the data in Supabase's EU region.
+- **Imprint:** the LLC's legal name, registered address and a contact email.
+
+**Agree ownership with Stef in writing first.** If LOBY runs inside your LLC, Stef's share in LOBY and MAGIC needs to be on paper before money flows: who owns what, how founder pay is decided, and what happens if one of you steps back. A one-page founder agreement now prevents the hardest conversation later.
 
 ## Stack
 
@@ -65,9 +88,9 @@ You already have all of these.
 | Day | Claude (build) | Johannes | Stef |
 |---|---|---|---|
 | **Mon 14** | Set up the Next.js app in the repo; design tokens from the one-pager; draft outreach emails | Approve the domain purchase and the new Supabase and Vercel projects; decide whose name and address go in the imprint | **Take down the MAGIC cart, the psilocybin claims and the museum claims** (a prerequisite: LOBY will link to MAGIC) |
-| **Tue 15** | Database schema, security rules and test data; home page; how-it-works and fees page | Send outreach: 3–5 possible MAGIC recipients (PAREA, OPEN Foundation, Drug Science, an SA legal fund) and 3–5 people with **unrelated** causes who could run campaign 2 and 3 | *Starry Dawn* artwork files; MAGIC campaign copy, starting from the rewrites in `04-positioning.md` §6 |
-| **Wed 16** | Campaign page; pledge flow with confirmation email (Resend) and Turnstile; verify the email domain | Follow up on outreach; write the founder bios | Review the campaign page with real copy |
-| **Thu 17** | Start-a-campaign form; public ledger; privacy, terms and imprint pages; analytics; security checks (pledges must not be publicly readable) | Book an hour with a Dutch lawyer on the privacy notice and pledge wording | Final art and copy approval |
+| **Tue 15** | Database schema, security rules and test data; home page; how-it-works and fees page | **Open the separate LOBY Stripe account under the LLC, turn on Connect and ask for crowdfunding approval.** Send outreach: 3–5 possible MAGIC recipients (PAREA, OPEN Foundation, Drug Science, an SA legal fund) and 3–5 people with **unrelated** causes who could run campaign 2 and 3 | *Starry Dawn* artwork files; MAGIC campaign copy, starting from the rewrites in `04-positioning.md` §6 |
+| **Wed 16** | Campaign page; pledge flow with confirmation email (Resend) and Turnstile; verify the email domain | Follow up on outreach; write the founder bios; draft the one-page founder agreement with Stef | Review the campaign page with real copy |
+| **Thu 17** | Start-a-campaign form; public ledger; privacy, terms and imprint pages; analytics; security checks (pledges must not be publicly readable); **Stripe Connect onboarding and checkout in test mode, switched off** | Book an hour with a lawyer on the privacy notice, pledge wording, the EU representative and California registration | Final art and copy approval |
 | **Fri 18** | Load the content; test on mobile, accessibility and email delivery; staging link to you both | **Soft launch** to 30–50 people from your networks by WhatsApp and email | Share with your network and patrons |
 | **Sat–Sun** | Fix feedback; a weekly dashboard of the three gates | Decide the public launch date | |
 
@@ -95,8 +118,8 @@ All prices are list prices; check them when buying.
 
 ## After the beta (not this week)
 
-1. Form the Dutch BV. Apply to Stripe early, because crowdfunding needs approval.
-2. Once the gates are met, add Stripe Connect Express: recipients as connected accounts, LOBY's fee taken at payment time, money never held by LOBY.
+1. Once Stripe approves and at least one recipient has agreed and finished onboarding, switch on the test-mode payments for the **January launch**. Recipients are connected accounts, LOBY's fee is taken at payment time, and LOBY never holds the money.
+2. Before real gifts: appoint the EU representative, deal with California (register or block), and sign the founder agreement. A Dutch BV becomes optional, useful later for Stef's EU presence.
 3. Email confirmed pledgers to turn their pledges into gifts, campaign by campaign.
 4. Dutch-language version; campaign self-service; a simple admin interface.
 
