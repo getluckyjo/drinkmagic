@@ -1,24 +1,46 @@
 @import "tailwindcss";
 
+/* LOBY brand tokens: "The People's Ledger". Source: public/brand/tokens.css.
+   Fonts come from next/font (see app/layout.tsx), so they are self-hosted. */
 :root {
-  --ink: #1a221f;
-  --lime: #c6f24a;
-  --paper: #f7f5ef;
-  --muted: #5b625f;
-  --rule: #d9d7cf;
+  --paper: #f5f0e5;
+  --ink: #20211d;
+  --signal: #e74725; /* accent only: 3.5:1 on paper, so never body text */
+  --muted: #625f55;
+  --rule: #bdb7aa;
+  --white: #fffdf7;
+  --display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --body: var(--font-public-sans), Arial, sans-serif;
+  --mono: var(--font-ibm-plex-mono), monospace;
+  --radius: 0px;
+  --space: 8px;
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-lime: var(--lime);
   --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-signal: var(--signal);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
-  --font-sans: var(--font-lato);
+  --color-white: var(--white);
+  --font-display: var(--display);
+  --font-sans: var(--body);
+  --font-mono: var(--mono);
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-lato), system-ui, sans-serif;
+  font-family: var(--body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

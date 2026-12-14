@@ -1,23 +1,37 @@
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { Barlow_Condensed, IBM_Plex_Mono, Public_Sans } from "next/font/google";
 import "./globals.css";
 
-const lato = Lato({
-  variable: "--font-lato",
+const display = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["700", "800"],
+});
+
+const body = Public_Sans({
+  variable: "--font-public-sans",
+  subsets: ["latin"],
+});
+
+const mono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   title: "LOBY · Lobbying for the people",
   description:
-    "A crowdfunding platform for legislative and societal change. Fund professional, lawful advocacy for the causes you believe in, and see every dollar at work.",
+    "The people need a lobby, too. Pool small contributions to fund professional, lawful advocacy for the issues you believe in, and see where the money goes.",
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${lato.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
