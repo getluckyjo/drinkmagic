@@ -70,6 +70,8 @@ If you want to approach the museum later, send a respectful letter about mental-
 
 ## Decisions for Johannes and Stef
 
+**Decided (14 Dec 2026):** LOBY launches in the **US first**, run by Johannes's US LLC on its own Stripe account. See `plan/beta-week-plan.md`.
+
 1. Do we accept that MAGIC takes no money until a legal product exists?
 2. What fixed amount per item goes to the cause, and to which named organisations?
 3. Who leads the can run (Johannes's network and co-packers) and who leads the art edition and patrons (Stef)?
