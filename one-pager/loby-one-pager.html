@@ -5,116 +5,158 @@
 <title>LOBY · Concept overview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
+  /* LOBY brand tokens: "The People's Ledger" (web/public/brand/tokens.css) */
   :root {
-    --ink: #1a221f;
-    --lime: #c6f24a;
-    --paper: #f7f5ef;
-    --text: #1a221f;
-    --muted: #5b625f;
-    --rule: #d9d7cf;
+    --paper: #F5F0E5;
+    --ink: #20211D;
+    --signal: #E74725;
+    --muted: #625F55;
+    --rule: #BDB7AA;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body: 'Public Sans', Arial, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 210mm; height: 297mm; }
   body {
-    font-family: "Lato", "Inter", system-ui, sans-serif;
-    color: var(--text);
+    font-family: var(--body);
+    color: var(--ink);
     background: var(--paper);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
     display: flex; flex-direction: column;
   }
-  .label { font-size: 8.5pt; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+  .label { font: 500 7.5pt var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .display { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; }
+  .pad { padding-left: 15mm; padding-right: 15mm; }
 
-  header { background: var(--ink); color: #fff; padding: 12mm 15mm 11mm; }
-  header .label { color: var(--lime); }
-  .logo { font-weight: 900; color: var(--lime); font-size: 92pt; line-height: .95; letter-spacing: -.035em; margin: 3mm 0 4mm -1.5mm; }
-  .tagline { font-size: 25pt; font-weight: 700; letter-spacing: -.01em; }
-  .sub { font-size: 12pt; color: #d7dbd9; margin-top: 3mm; }
+  .masthead { display: flex; justify-content: space-between; align-items: center; padding-top: 8mm; padding-bottom: 3.5mm; }
+  .masthead svg { height: 7mm; width: auto; color: var(--ink); }
+  .masthead-rule { border-bottom: 1px solid var(--ink); margin: 0 15mm; }
 
-  main { flex: 1; padding: 8mm 15mm 5mm; }
-  main .label { color: var(--muted); }
-  h2 { font-size: 20pt; font-weight: 900; letter-spacing: -.01em; margin: 2mm 0 4mm; }
-  p { font-size: 10.5pt; line-height: 1.5; color: var(--muted); }
-  .lead { color: #4a514e; }
-  hr { border: 0; border-top: 1px solid var(--rule); margin: 4.5mm 0; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
-  .cols h3, .dist h3 { font-size: 9pt; font-weight: 900; text-transform: uppercase; color: var(--text); margin-bottom: 2mm; }
+  .hero { display: grid; grid-template-columns: 1.55fr 1fr; gap: 8mm; padding-top: 6mm; padding-bottom: 6.5mm; align-items: center; }
+  .hero h1 { font-size: 48pt; line-height: .84; letter-spacing: -.03em; margin-top: 4mm; }
+  .hero .sub { font-size: 10pt; line-height: 1.5; margin-top: 4mm; max-width: 105mm; }
+  .panel { border: 1.5px solid var(--ink); padding: 4.5mm 5mm; transform: rotate(-2deg); }
+  .panel ul { list-style: none; margin-top: 2.5mm; }
+  .panel li { border-top: 1px solid var(--ink); padding: 2.2mm 0; font-size: 19pt; display: flex; justify-content: space-between; align-items: center; }
+  .panel li .bar { width: 10mm; height: 3mm; background: var(--signal); }
+  .panel .label:last-child { border-top: 1px solid var(--ink); padding-top: 2.5mm; }
 
-  .dist-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 3mm; }
-  .cell { padding: 2.5mm 3mm; }
-  .cell b { display: block; font-size: 12.5pt; font-weight: 700; color: var(--text); margin-bottom: 1mm; }
-  .cell span { font-size: 10pt; color: var(--muted); }
-  .cell:not(.us) { padding-left: 0; }
-  .cell.us { background: var(--lime); }
-  .cell.us span { color: var(--text); }
-  .fees { font-size: 9.5pt; color: var(--muted); margin: 1.5mm 0; }
-  .fees strong { color: var(--text); }
+  .strip { background: var(--ink); color: var(--paper); padding-top: 4mm; padding-bottom: 4.5mm; }
+  .strip .bar { display: block; width: 14mm; height: 1.4mm; background: var(--signal); margin-bottom: 3mm; }
+  .strip p { font-size: 24pt; }
 
-  footer { background: var(--ink); color: #fff; padding: 10mm 15mm; display: flex; justify-content: space-between; align-items: flex-end; }
-  footer .cta { font-size: 21pt; font-weight: 700; line-height: 1.2; }
-  footer .cta em { font-style: normal; color: var(--lime); display: block; font-size: 24pt; }
-  footer .url { font-size: 11pt; font-weight: 700; }
+  main { flex: 1; padding-top: 5.5mm; padding-bottom: 3.5mm; }
+  h2 { font-size: 21pt; margin: 1.5mm 0 3mm; }
+  p { font-size: 9.4pt; line-height: 1.48; }
+  .muted { color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .cols > div { padding: 3.5mm 6mm 4mm 0; }
+  .cols > div + div { border-left: 1px solid var(--ink); padding-left: 6mm; padding-right: 0; }
+  .cols h3 { font-size: 14pt; margin: 1.5mm 0 2mm; }
+  .fees { font: 500 9pt var(--mono); margin: 1.8mm 0; }
+  .section { margin-top: 4.5mm; }
+  .section:first-child { margin-top: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1mm; }
+  th, td { text-align: left; font-weight: 400; padding: 2mm 0; border-top: 1px solid var(--ink); font-size: 10pt; }
+  td.ex { font: 400 7.5pt var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  td.what { text-align: right; font-weight: 600; }
+  tr.us th, tr.us td { background: var(--ink); color: var(--paper); border-top: 0; }
+  tr.us th { padding-left: 4mm; font-size: 15pt; }
+  tr.us td.ex { color: var(--paper); }
+  tr.us td.what { padding-right: 4mm; font-family: var(--display); font-weight: 800; font-size: 15pt; text-transform: uppercase; letter-spacing: -.02em; }
+
+  footer { background: var(--ink); color: var(--paper); padding-top: 6.5mm; padding-bottom: 6.5mm; display: flex; justify-content: space-between; align-items: flex-end; }
+  footer svg { height: 7.5mm; width: auto; color: var(--paper); display: block; }
+  footer .brand { display: flex; align-items: flex-end; gap: 6mm; }
+  footer .display { font-size: 19pt; }
+  footer .right { text-align: right; }
+  footer .url { font: 500 11pt var(--mono); letter-spacing: .04em; margin-top: 2mm; }
 </style>
 </head>
 <body>
   <header>
-    <div class="label">Concept overview</div>
-    <div class="logo">loby.</div>
-    <div class="tagline">Lobbying for the people.</div>
-    <div class="sub">A crowdfunding platform for legislative and societal change.</div>
+    <div class="masthead pad">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" role="img" aria-label="LOBY"><g fill="currentColor"><path d="M0 0h20v72h48v20H0z M80 0h80v92H80z M100 20v52h40V20z" fill-rule="evenodd"/><path d="M172 0h62l18 16v25l-12 9 12 10v32h-80z M192 20v20h35l5-5V25l-5-5z M192 60v12h40V60z" fill-rule="evenodd"/><path d="M264 0h24l24 37L336 0h24l-38 60v32h-20V60z"/><path d="M370 72h50v20h-50z" fill="#E74725"/></g></svg>
+      <span class="label">Concept overview</span>
+      <span class="label">Beta &bull; Jan 2027</span>
+    </div>
+    <div class="masthead-rule"></div>
+
+    <section class="hero pad">
+      <div>
+        <div class="label">Influence is not just for the powerful.</div>
+        <h1 class="display">The people<br>need a<br>lobby, too.</h1>
+        <p class="sub">Corporations have lobbyists. Candidates have super PACs. LOBY is a crowdfunding platform for legislative and societal change: ordinary Americans pool small contributions to fund professional, lawful advocacy for the issues they believe in, and see where the money goes.</p>
+      </div>
+      <div class="panel">
+        <div class="label">LOBY / Lobbying for the people</div>
+        <ul class="display">
+          <li>Your money.</li>
+          <li>Your cause.</li>
+          <li>Your voice. <span class="bar"></span></li>
+        </ul>
+        <div class="label">Collective power. Public accountability.</div>
+      </div>
+    </section>
   </header>
 
-  <main>
-    <div class="label">The opportunity</div>
-    <h2>What if the people had lobbyists too?</h2>
-    <p class="lead">Corporations have lobbyists. Candidates have super PACs. LOBY lets ordinary Americans pool small amounts to fund professional, lawful advocacy for the causes they believe in, and to see every dollar at work.</p>
+  <div class="strip pad">
+    <span class="bar"></span>
+    <p class="display">Don&rsquo;t just sign. Fund the change.</p>
+  </div>
 
-    <hr>
-
-    <div class="cols">
+  <main class="pad">
+    <div class="cols section">
       <div>
-        <h3>How it works</h3>
-        <p>Discover campaigns, fund them together and follow their progress. Campaigns fund research, legal expertise, public awareness and professional advocacy, each with a named goal, a public budget and milestone payouts. Gifts go straight to vetted nonprofits; LOBY never holds the money.</p>
+        <div class="label muted">How it works</div>
+        <h3 class="display">Pick. Pool. Verify.</h3>
+        <p>Discover campaigns, fund them together and follow their progress. Campaigns fund research, legal expertise, public awareness and professional advocacy, each with a named goal, a public budget and milestones. Gifts go straight to vetted nonprofits; LOBY never holds the money.</p>
       </div>
       <div>
-        <h3>Business model</h3>
+        <div class="label muted">Business model</div>
+        <h3 class="display">Every cost, in public.</h3>
         <p>A clear fee, charged only on money that reaches a campaign:</p>
-        <p class="fees"><strong>5%</strong> up to $50k &nbsp;·&nbsp; <strong>3%</strong> to $250k &nbsp;·&nbsp; <strong>1%</strong> above</p>
+        <p class="fees">5% to $50k &nbsp;/&nbsp; 3% to $250k &nbsp;/&nbsp; 1% above</p>
         <p>Card costs passed on at cost, no default tips, and LOBY's own books published, founder pay included.</p>
       </div>
     </div>
 
-    <hr>
-
-    <div class="dist">
-      <h3>The distinction</h3>
-      <div class="dist-row">
-        <div class="cell"><b>Change.org</b><span>Sign a petition.</span></div>
-        <div class="cell"><b>GoFundMe</b><span>Help a person.</span></div>
-        <div class="cell"><b>ActBlue / WinRed</b><span>Fund a candidate.</span></div>
-        <div class="cell us"><b>LOBY</b><span>Fund the change.</span></div>
-      </div>
+    <div class="section">
+      <div class="label muted">The distinction</div>
+      <table>
+        <tr><th>Petitions</th><td class="ex">Change.org</td><td class="what">Sign a petition.</td></tr>
+        <tr><th>Personal crowdfunding</th><td class="ex">GoFundMe</td><td class="what">Help a person.</td></tr>
+        <tr><th>Candidate fundraising</th><td class="ex">ActBlue / WinRed</td><td class="what">Fund a candidate.</td></tr>
+        <tr class="us"><th class="display">LOBY</th><td class="ex">Registered US nonprofits</td><td class="what">Fund the change.</td></tr>
+      </table>
     </div>
 
-    <hr>
-
-    <div class="cols">
+    <div class="cols section">
       <div>
-        <h3>Brand &amp; purpose</h3>
-        <p>Bold, intelligent, independent and optimistic. Politically independent: any lawful cause from either side, published vetting rules, no candidates, and several unrelated campaigns from day one.</p>
+        <div class="label muted">Brand &amp; purpose</div>
+        <p style="margin-top:2mm">Plainspoken, independent and optimistic. Nonpartisan: any lawful cause from either side, published vetting rules, no candidates, and several unrelated campaigns from day one.</p>
       </div>
       <div>
-        <h3>First proposed campaign</h3>
-        <p>MAGIC · <em>Starry Dawn</em>: an art-led campaign for safe, legal, supervised access to psilocybin therapy, starting with veterans. LOBY remains open to a broad range of lawful campaigns.</p>
+        <div class="label muted">First proposed campaign</div>
+        <p style="margin-top:2mm">MAGIC &middot; <em>Starry Dawn</em>: an art-led campaign for safe, legal, supervised access to psilocybin therapy, starting with veterans. LOBY remains open to a broad range of lawful campaigns.</p>
       </div>
     </div>
   </main>
 
-  <footer>
-    <div class="cta">Don't just sign a petition.<em>Fund a movement.</em></div>
-    <div class="url">joinloby.com</div>
+  <footer class="pad">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" role="img" aria-label="LOBY"><g fill="currentColor"><path d="M0 0h20v72h48v20H0z M80 0h80v92H80z M100 20v52h40V20z" fill-rule="evenodd"/><path d="M172 0h62l18 16v25l-12 9 12 10v32h-80z M192 20v20h35l5-5V25l-5-5z M192 60v12h40V60z" fill-rule="evenodd"/><path d="M264 0h24l24 37L336 0h24l-38 60v32h-20V60z"/><path d="M370 72h50v20h-50z" fill="#E74725"/></g></svg>
+      <p class="display">Lobbying for the people.</p>
+    </div>
+    <div class="right">
+      <div class="label">Fund a movement</div>
+      <div class="url">joinloby.com</div>
+    </div>
   </footer>
 </body>
 </html>
