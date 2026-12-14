@@ -44,11 +44,11 @@ export default async function Home() {
           <div className="lg:col-span-7">
             <p className={label}>Influence is not just for the powerful.</p>
             <h1 className={`${display} mt-6 text-[clamp(64px,10vw,150px)] leading-[0.84] tracking-[-0.03em]`}>
-              Lobbying
+              You can
               <br />
-              for the
+              make a
               <br />
-              people.
+              change.
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-[1.55] sm:text-[19px]">
               Pool small contributions to fund professional, lawful advocacy for the issues you believe
