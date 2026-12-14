@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PledgeForm } from "@/components/pledge-form";
 import { display, ExampleBanner, label, Progress, prose, wrap } from "@/components/ui";
 import { getCampaign, listCampaigns, listExamples } from "@/lib/data";
 import {
@@ -35,6 +36,7 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
   const spentByLine = new Map<string, number>();
   for (const s of c.spend) spentByLine.set(s.budgetLineId, (spentByLine.get(s.budgetLineId) ?? 0) + s.amountCents);
   const totalSpent = c.spend.reduce((t, s) => t + s.amountCents, 0);
+  const taking = c.status === "live";
 
   return (
     <main id="main" className="flex-1">
@@ -256,6 +258,40 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
             </section>
           )}
 
+          {taking && c.fundingMode === "pledge" && (
+            <section id="pledge" aria-labelledby="pledge-heading" className="scroll-mt-6 border-t-2 border-ink pt-10">
+              <p className={label}>Back this campaign</p>
+              <h2 id="pledge-heading" className={`${display} mt-3 text-4xl sm:text-5xl`}>
+                Pledge your support.
+              </h2>
+              <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+                {[
+                  ["Pledge now", "Choose an amount. Nothing is charged."],
+                  ["Confirm by email", "Your pledge counts in the total once you click the link."],
+                  ["Give when it opens", "In January we email you once. Turn your pledge into a gift, or don't."],
+                ].map(([t, d], i) => (
+                  <li key={t} className="border-t border-ink pt-3">
+                    <p className={`${label} text-muted`}>0{i + 1}</p>
+                    <p className="mt-1 font-semibold">{t}</p>
+                    <p className="mt-1 text-[15px] leading-[1.5]">{d}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-8 max-w-2xl">
+                <PledgeForm
+                  campaignSlug={c.slug}
+                  campaignTitle={c.title}
+                  orgName={c.organization.displayName}
+                  legalName={c.organization.legalName}
+                  ein={c.organization.ein}
+                  nonprofitType={c.organization.nonprofitType}
+                  raisedCents={c.raisedCents}
+                  isExample={c.isExample}
+                />
+              </div>
+            </section>
+          )}
+
           <section aria-labelledby="promises-heading" className="border-t border-ink pt-10">
             <p className={label}>Our rules for every campaign</p>
             <h2 id="promises-heading" className={`${display} mt-3 text-3xl sm:text-4xl`}>
@@ -304,11 +340,20 @@ function FundingPanel({ c }: { c: Campaign }) {
           <dd className="mt-1 font-mono text-lg">{month(c.endsOn)}</dd>
         </div>
       </dl>
-      <p className="mt-6 border-t border-ink pt-4 text-sm">
-        {c.status === "live"
-          ? "Gifts open with LOBY's public launch."
-          : "This campaign is no longer taking support. Its reports stay here."}
-      </p>
+      {c.status === "live" && c.fundingMode === "pledge" ? (
+        <a
+          href="#pledge"
+          className="mt-6 block bg-ink px-6 py-4 text-center font-semibold text-paper decoration-signal decoration-2 underline-offset-4 hover:underline"
+        >
+          Pledge <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <p className="mt-6 border-t border-ink pt-4 text-sm">
+          {c.status === "live"
+            ? "Gifts open with LOBY's public launch."
+            : "This campaign is no longer taking support. Its reports stay here."}
+        </p>
+      )}
       {c.fundingMode === "pledge" && (
         <p className="mt-3 text-sm text-muted">Only confirmed pledges count. A pledge is not a payment.</p>
       )}
