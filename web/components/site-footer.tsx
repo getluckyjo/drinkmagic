@@ -5,6 +5,7 @@ import { display, label, wrap } from "@/components/ui";
 
 const MORE = [
   { href: "/start", label: "Run a campaign" },
+  { href: "/promises", label: "Our promises" },
   { href: "/rules", label: "Campaign rules" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
