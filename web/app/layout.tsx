@@ -24,7 +24,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: { default: "LOBY · Lobbying for the people", template: "%s · LOBY" },
   description:
-    "The people need a lobby, too. Pool small contributions to fund professional, lawful advocacy for the issues you believe in, and see where the money goes.",
+    "You can make a change. Pool small contributions to fund professional, lawful advocacy for the issues you believe in, and see where the money goes.",
   robots: { index: false, follow: false },
 };
 
