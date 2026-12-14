@@ -37,7 +37,7 @@ The bigger risk is in tone. "A dawn that came too late for Vincent" ties a psilo
 **Johannes's alternative, "Lobi – For the people":**
 - *For:* it is warm and plain, and it answers the distrust head-on by saying who the lobbying is for. In Sranan Tongo, widely spoken in the Netherlands, *lobi* means "love", which is a nice second meaning for a Dutch launch.
 - *Against:* "For the people" is generic and hard to own. In the US it echoes the Democrats' "For the People Act", which pulls against "politically independent". It also doesn't say what LOBY does.
-- *Suggestion:* combine them as **"LOBY. Lobbying for the people."** That keeps the word that explains the product and flips it. Decide on LOBY vs Lobi before buying domains; neither has been checked for trademarks or domains yet.
+- **Decided (14 Dec 2026): "LOBY. Lobbying for the people."** It keeps the word that explains the product and flips it. It replaces "Democratising influence" on the one-pager. The spelling stays LOBY. The name has not yet been checked for trademarks or domains.
 
 The comparison table (Change.org / Kickstarter / GoFundMe / LOBY) also needs updating. CrowdJustice already lets people fund lawyers (£60m raised from 1.3m backers), LobbyThis lets them fund lobbyists, and Change.org now charges supporters to promote petitions.
 
