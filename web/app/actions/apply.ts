@@ -4,12 +4,12 @@ import { config, databaseConnected } from "@/lib/config";
 import { sendEmail } from "@/lib/email";
 import { applicationAlertEmail, applicationReceivedEmail } from "@/lib/emails";
 import { adminDb } from "@/lib/supabase";
+import { allowRequest, TOO_MANY } from "@/lib/rate-limit";
 import { verifyHuman } from "@/lib/turnstile";
 import { checked, dollarsToCents, isEmail, isState, isUrl, normalizeEin, text } from "@/lib/validate";
 import type { NonprofitType } from "@/lib/types";
 import { ATTESTATIONS } from "@/lib/limits";
 import type { ApplicationState, FieldErrors } from "./types";
-
 
 export async function submitApplication(_prev: ApplicationState, fd: FormData): Promise<ApplicationState> {
   const values: Record<string, string> = {};
@@ -54,6 +54,9 @@ export async function submitApplication(_prev: ApplicationState, fd: FormData): 
 
   if (Object.keys(e).length) {
     return { status: "error", message: "Check the highlighted fields.", fieldErrors: e, values };
+  }
+  if (!(await allowRequest("apply"))) {
+    return { status: "error", message: TOO_MANY, fieldErrors: {}, values };
   }
   if (!(await verifyHuman(text(fd, "cf-turnstile-response", 4096) || null))) {
     return { status: "error", message: "We couldn't check you're human. Try again.", fieldErrors: {}, values };

@@ -1,6 +1,7 @@
 import "server-only";
 import { databaseConnected } from "@/lib/config";
 import { adminDb } from "@/lib/supabase";
+import { pledgeLinkState } from "@/lib/pledge-link";
 import { hashToken } from "@/lib/tokens";
 
 export interface PendingPledge {
@@ -23,12 +24,13 @@ export async function findPledgeByToken(token: string): Promise<PendingPledge | 
     .maybeSingle();
   /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
   const p = data as any;
-  if (!p || p.cancelled_at) return null;
+  const link = pledgeLinkState(p);
+  if (link === "invalid") return null;
   return {
     amountCents: Number(p.amount_cents),
     campaignTitle: p.campaign.title,
     orgName: p.campaign.organization.display_name,
-    confirmed: Boolean(p.confirmed_at),
-    expired: new Date(p.confirm_token_expires_at).getTime() < Date.now(),
+    confirmed: link === "confirmed",
+    expired: link === "expired",
   };
 }

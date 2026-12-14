@@ -82,7 +82,7 @@ export function ExampleBanner() {
   return (
     <div className="border-y-2 border-ink bg-white">
       <p className={`${wrap} ${label} py-3`}>
-        <span className="mr-2 inline-block bg-signal px-2 py-0.5 text-ink">Example</span>
+        <span className="mr-2 inline-block border-2 border-signal px-2 py-0.5 text-ink">Example</span>
         This is an example campaign. The organization, people and figures are invented to show how
         LOBY campaigns work. Nothing you enter here is saved.
       </p>
@@ -100,5 +100,5 @@ export function Notice({ children, title }: { children: ReactNode; title?: strin
 }
 
 export function ExampleTag() {
-  return <span className={`${label} inline-block bg-signal px-2 py-0.5 text-ink`}>Example</span>;
+  return <span className={`${label} inline-block border-2 border-signal px-2 py-0.5 text-ink`}>Example</span>;
 }

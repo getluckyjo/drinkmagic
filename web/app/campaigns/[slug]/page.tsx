@@ -163,7 +163,7 @@ export default async function CampaignPage({ params }: PageProps<"/campaigns/[sl
                   </div>
                   <p>
                     <span
-                      className={`${label} inline-block px-2 py-1 ${m.status === "done" ? "bg-ink text-paper" : m.status === "missed" ? "bg-signal text-ink" : "border border-ink"}`}
+                      className={`${label} inline-block px-2 py-1 ${m.status === "done" ? "bg-ink text-paper" : m.status === "missed" ? "border-2 border-signal text-ink" : "border border-ink"}`}
                     >
                       {MILESTONE_LABEL[m.status]}
                     </span>
@@ -368,7 +368,7 @@ function OrgPanel({ c }: { c: Campaign }) {
       <p className={label}>Run by</p>
       <p className="mt-2 text-lg font-semibold">{o.displayName}</p>
       {!c.recipientConfirmed && (
-        <p className={`${label} mt-2 inline-block bg-signal px-2 py-0.5`}>Being confirmed</p>
+        <p className={`${label} mt-2 inline-block border-2 border-signal px-2 py-0.5`}>Being confirmed</p>
       )}
       <dl className="mt-4 space-y-2 text-sm">
         <div className="flex justify-between gap-4">

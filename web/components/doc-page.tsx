@@ -23,7 +23,7 @@ export function DocSections({ sections }: { sections: ReadonlyArray<{ title: str
 export function DraftNotice({ children }: { children: ReactNode }) {
   return (
     <p className={`${label} mt-6 inline-block border-2 border-ink bg-white px-3 py-2`}>
-      <span className="mr-2 inline-block bg-signal px-1.5 py-0.5">Draft</span>
+      <span className="mr-2 inline-block border-2 border-signal px-1.5 py-0.5">Draft</span>
       {children}
     </p>
   );

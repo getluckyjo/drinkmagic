@@ -6,6 +6,8 @@ import { getCampaign, TAGS } from "@/lib/data";
 import { recentEmailCount, sendEmail } from "@/lib/email";
 import { pledgeAlreadyConfirmedEmail, pledgeConfirmEmail, pledgeConfirmedEmail } from "@/lib/emails";
 import { adminDb } from "@/lib/supabase";
+import { pledgeLinkState } from "@/lib/pledge-link";
+import { allowRequest, TOO_MANY } from "@/lib/rate-limit";
 import { hashToken, newToken } from "@/lib/tokens";
 import { verifyHuman } from "@/lib/turnstile";
 import { PLATFORM_LAW_STATES, PLEDGE_MAX_CENTS, PLEDGE_MIN_CENTS } from "@/lib/limits";
@@ -39,6 +41,9 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
 
   if (Object.keys(errors).length) {
     return { status: "error", message: "Check the highlighted fields.", fieldErrors: errors, values };
+  }
+  if (!(await allowRequest("pledge"))) {
+    return { status: "error", message: TOO_MANY, fieldErrors: {}, values };
   }
   if (!(await verifyHuman(text(fd, "cf-turnstile-response", 4096) || null))) {
     return { status: "error", message: "We couldn't check you're human. Try again.", fieldErrors: {}, values };
@@ -138,6 +143,7 @@ export async function confirmPledge(_prev: ConfirmState, fd: FormData): Promise<
   if (!token || !databaseConnected()) {
     return { status: "error", message: "This link isn't valid." };
   }
+  if (!(await allowRequest("confirm"))) return { status: "error", message: TOO_MANY };
   const db = adminDb();
   const { data: pledge } = await db
     .from("pledges")
@@ -149,8 +155,9 @@ export async function confirmPledge(_prev: ConfirmState, fd: FormData): Promise<
 
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const p = pledge as any;
-  if (!p || p.cancelled_at) return { status: "error", message: "This link isn't valid." };
-  if (new Date(p.confirm_token_expires_at).getTime() < Date.now()) {
+  const link = pledgeLinkState(p);
+  if (link === "invalid") return { status: "error", message: "This link isn't valid." };
+  if (link === "expired") {
     return { status: "error", message: "This link has expired. Pledge again to get a new one." };
   }
   /* eslint-enable @typescript-eslint/no-explicit-any */
