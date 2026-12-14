@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CampaignCard } from "@/components/campaign-card";
+import { CampaignPhotos } from "@/components/campaign-photos";
 import { HeroVideo } from "@/components/hero-video";
 import { ButtonLink, display, label, prose, SectionHead, wrap } from "@/components/ui";
 import { getPlatformTotals, listCampaigns, listExamples } from "@/lib/data";
@@ -92,6 +93,9 @@ export default async function Home() {
           <p className={`${display} text-[clamp(36px,5.5vw,72px)]`}>Don&rsquo;t just sign. Fund the change.</p>
         </div>
       </div>
+
+      {/* Photos */}
+      <CampaignPhotos />
 
       {/* Campaigns */}
       <section className={`${wrap} pt-16 sm:pt-24`} aria-labelledby="campaigns-heading">
