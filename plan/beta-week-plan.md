@@ -1,5 +1,7 @@
 # LOBY beta: build plan for this week (US first)
 
+> Superseded in part by `platform-plan.md` (journeys, gifting, communication and the PR list).
+
 Week of Monday 14 – Sunday 20 December 2026. LOBY launches in the **United States**, run by Johannes's US LLC through its own Stripe account. It builds on `research/05-summary.md` and `research/06-loby-pricing.md`. The European research still applies to Stef's MAGIC art edition, but not to the platform.
 
 ## What the beta is, and what it proves
@@ -48,7 +50,7 @@ US card fees are higher than in Europe, about 2.9% + 30¢ (Stripe offers 501(c)(
 | LOBY at 5% plus card fees | $45.75 (91.5%) |
 
 - 5% is still within the moral range in `06-loby-pricing.md`, but in the US it makes LOBY the visibly more expensive option.
-- **Decided (14 Dec 2026): stay at 5%**, falling to 3% from $50k and 1% above $250k. Justify the gap to ActBlue with what LOBY adds: vetting, milestone payouts and a public ledger.
+- **Decided (14 Dec 2026): stay at 5%**, falling to 3% from $50k and 1% above $250k. Justify the gap to ActBlue with what LOBY adds: vetting, public milestone reports and a public ledger. (Corrected 14 Dec: gifts go straight to the nonprofit, so LOBY can't hold money back for milestones. See `platform-plan.md` §5.)
 - Say it plainly on every campaign page: "Of your $50, $45.75 reaches the campaign."
 
 
@@ -104,7 +106,7 @@ You already have all of these.
 | Email | **Resend** from joinloby.com | Double opt-in and notifications |
 | Spam protection | Cloudflare Turnstile | Stops fake pledges inflating the totals |
 | Analytics | Vercel Web Analytics (no cookies) | |
-| Look | From the one-pager: ink #1a221f, lime #c6f24a, paper #f7f5ef, Lato | |
+| Look | "The People's Ledger" brand (14 Dec): ink #20211D, paper #F5F0E5, signal orange #E74725; Barlow Condensed, Public Sans, IBM Plex Mono | |
 
 **Data model** (Postgres, with row-level security everywhere):
 - `campaigns`, `budget_lines`, `milestones`, `organizations` (EIN, 501(c) type, confirmed yes/no): publicly readable.
@@ -150,7 +152,7 @@ List prices; check them when buying.
 3. **Version 2:** ballot-measure campaigns, with citizenship attestation and state reporting; monthly giving (LobbyThis's model); campaign self-service.
 
 ## Risks
-- **LobbyThis is a US, progressive-only lookalike** (02). LOBY's edge is being for both sides, vetted, paid out at milestones and transparent. Say that clearly.
+- **LobbyThis is a US, progressive-only lookalike** (02). LOBY's edge is being for both sides, vetted, reporting publicly at every milestone and transparent. Say that clearly.
 - **Stripe could refuse.** Hence the separate account, the "software for nonprofits" framing, and the link-out fallback.
 - **MAGIC could define LOBY.** Launch publicly only with at least one unrelated campaign, or an open call.
 - **Fake pledges.** Turnstile, double opt-in, and confirmed pledges only.
