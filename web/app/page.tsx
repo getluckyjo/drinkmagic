@@ -38,7 +38,7 @@ export default async function Home() {
   return (
     <main id="main" className="flex-1">
       {/* Hero */}
-      <section className="relative isolate">
+      <section className="relative isolate border-b border-paper/20 bg-ink text-paper">
         <HeroVideo />
         <div className={`${wrap} grid gap-12 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-12 lg:gap-8`}>
           <div className="lg:col-span-7">
@@ -55,10 +55,10 @@ export default async function Home() {
               in. See where the money goes.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/campaigns">
+              <ButtonLink href="/campaigns" variant="solid-light">
                 See the campaigns <span aria-hidden="true">→</span>
               </ButtonLink>
-              <ButtonLink href="/how-it-works" variant="outline">
+              <ButtonLink href="/how-it-works" variant="outline-light">
                 How it works
               </ButtonLink>
             </div>
@@ -66,18 +66,18 @@ export default async function Home() {
 
           <aside
             aria-label="The LOBY manifesto"
-            className="self-center border-2 border-ink p-6 lg:col-span-5 lg:-rotate-2"
+            className="self-center border-2 border-paper p-6 lg:col-span-5 lg:-rotate-2"
           >
             <p className={label}>LOBY / Lobbying for the people</p>
             <ul className={`${display} mt-4 text-[clamp(40px,5vw,64px)]`}>
-              <li className="border-t border-ink py-4">Your money.</li>
-              <li className="border-t border-ink py-4">Your cause.</li>
-              <li className="flex items-center justify-between gap-4 border-t border-ink py-4">
+              <li className="border-t border-paper py-4">Your money.</li>
+              <li className="border-t border-paper py-4">Your cause.</li>
+              <li className="flex items-center justify-between gap-4 border-t border-paper py-4">
                 Your voice.
                 <span aria-hidden="true" className="h-4 w-12 shrink-0 bg-signal" />
               </li>
             </ul>
-            <p className={`${label} border-t border-ink pt-4`}>
+            <p className={`${label} border-t border-paper pt-4`}>
               {totals && totals.confirmedBackers > 0
                 ? `${totals.confirmedBackers.toLocaleString("en-US")} backers · ${money(totals.pledgedCents)} pledged`
                 : "Collective power. Public accountability."}
