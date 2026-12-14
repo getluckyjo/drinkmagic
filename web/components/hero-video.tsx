@@ -21,7 +21,7 @@ function subscribe(onChange: () => void) {
  * Muted, looping background video for the homepage hero. Decorative: hidden from screen readers
  * and keyboard. Shows a still frame instead when the visitor prefers reduced motion (and on the
  * server, so nothing autoplays before we know), and offers a pause/play button (WCAG 2.2.2).
- * A paper-coloured wash keeps the ink text above it at full contrast.
+ * An ink wash (70%) keeps the paper-coloured hero text above 4.5:1 even over a white frame.
  */
 export function HeroVideo() {
   const reduced = useSyncExternalStore(
@@ -36,7 +36,7 @@ export function HeroVideo() {
     <>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-ink bg-cover bg-center"
           style={{ backgroundImage: `url(${STILL})` }}
         />
         {playing && (
@@ -51,13 +51,13 @@ export function HeroVideo() {
             />
           </div>
         )}
-        <div className="absolute inset-0 bg-paper/80" />
+        <div className="absolute inset-0 bg-ink/70" />
       </div>
       <button
         type="button"
         onClick={() => setChoice(playing ? "pause" : "play")}
         aria-pressed={!playing}
-        className={`${label} absolute right-5 bottom-4 border border-ink bg-paper px-3 py-2 sm:right-8`}
+        className={`${label} absolute right-5 bottom-4 border border-paper bg-ink px-3 py-2 text-paper sm:right-8`}
       >
         {playing ? "Pause video" : "Play video"}
       </button>

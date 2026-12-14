@@ -49,12 +49,17 @@ export function ButtonLink({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "solid" | "outline";
+  variant?: "solid" | "outline" | "solid-light" | "outline-light";
 }) {
   const base =
     "inline-block px-6 py-4 font-semibold decoration-signal decoration-2 underline-offset-4 hover:underline";
-  const look =
-    variant === "solid" ? "bg-ink text-paper" : "border-2 border-ink text-ink";
+  const look = {
+    solid: "bg-ink text-paper",
+    outline: "border-2 border-ink text-ink",
+    // For dark backgrounds, such as the homepage hero over its video.
+    "solid-light": "bg-paper text-ink",
+    "outline-light": "border-2 border-paper text-paper",
+  }[variant];
   return (
     <Link href={href} className={`${base} ${look}`}>
       {children}
