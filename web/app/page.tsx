@@ -94,14 +94,6 @@ export default async function Home() {
         </div>
       </div>
 
-      {/* Photo */}
-      <PhotoBand photo={photos.signs} id="dream-heading" eyebrow="We have a dream" title="Ordinary people, out loud.">
-        <p>
-          Change starts with people who care enough to show up. LOBY lets them pay for the
-          professionals who carry that message into the rooms where decisions are made.
-        </p>
-      </PhotoBand>
-
       {/* Campaigns */}
       <section className={`${wrap} pt-16 sm:pt-24`} aria-labelledby="campaigns-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -112,8 +104,7 @@ export default async function Home() {
             </h2>
             {!open.length && (
               <p className={`${prose} mt-4 max-w-2xl`}>
-                Until they open, here are two examples, at two stages of a campaign&rsquo;s life. The
-                organizations and figures are invented.
+                Until then, here are two invented examples at different stages.
               </p>
             )}
           </div>
@@ -144,6 +135,16 @@ export default async function Home() {
           )}
         </ul>
       </section>
+
+      {/* Photo */}
+      <div className="mt-16 sm:mt-24">
+        <PhotoBand photo={photos.signs} id="dream-heading" eyebrow="We have a dream" title="Ordinary people, out loud.">
+          <p>
+            Change starts with people who care enough to show up. LOBY lets them pay for the
+            professionals who carry that message into the rooms where decisions are made.
+          </p>
+        </PhotoBand>
+      </div>
 
       {/* How it works */}
       <section className={`${wrap} pt-16 sm:pt-24`}>
@@ -215,7 +216,7 @@ export default async function Home() {
           <div className="lg:col-span-7">
             <p className={prose}>
               5% on the first $50k a campaign raises, 3% from $50k to $250k, 1% above. Card costs
-              passed on at cost. No default tips. Gifts go straight to the nonprofit, and LOBY
+              passed on at cost. No tips. Gifts go straight to the nonprofit, and LOBY
               publishes its own books, founder pay included.
             </p>
             <p className="mt-6">

@@ -59,7 +59,7 @@ export function FeeCalculator() {
         {b ? (
           <>
             <Row k="Your gift" v={money(b.amountCents, { cents: true })} />
-            <Row k="LOBY's fee" v={`− ${money(b.platformFeeCents, { cents: true })}`} />
+            <Row k="LOBY’s fee" v={`− ${money(b.platformFeeCents, { cents: true })}`} />
             <Row k="Card processing, at cost (estimate)" v={`− ${money(b.cardFeeCents, { cents: true })}`} />
             <Row k="Reaches the campaign" v={money(b.toCampaignCents, { cents: true })} strong />
           </>

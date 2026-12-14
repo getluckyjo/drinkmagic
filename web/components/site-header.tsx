@@ -35,7 +35,7 @@ export function SiteHeader() {
             </Link>
           </div>
           <nav aria-label="Main" className="w-full lg:w-auto">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-6">
               {NAV.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className={`${label} underline-offset-4 hover:underline`}>

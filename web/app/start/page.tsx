@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Run a campaign" };
 
 const steps = [
   ["Apply", "Ten minutes. Tell us who you are and the change you want."],
-  ["Checks", "We verify your IRS status, state registration and good standing. Usually within 5 working days."],
+  ["Checks", "We verify your IRS status, state registration and good standing. Usually within 5 business days."],
   ["Call", "Thirty minutes with us to shape the plan and check it fits our rules."],
   ["Build", "We write the page with you: the change, budget lines, milestones and the people doing the work. You approve every word."],
   ["Agree", "A short written agreement: fees, how money reaches you, donor data, receipts and reporting."],
@@ -61,7 +61,7 @@ export default function StartPage() {
       </section>
 
       <div className="mb-16">
-        <PhotoBand photo={photos.bubbles} id="supporters-heading" eyebrow="For nonprofits" title="Give your supporters a way in.">
+        <PhotoBand photo={photos.bubbles} id="supporters-heading" eyebrow="Your supporters" title="Give your supporters a way in.">
           <p>People already care about your cause. LOBY turns that care into funded, accountable advocacy.</p>
         </PhotoBand>
       </div>

@@ -37,7 +37,7 @@ const sections = [
     ),
   },
   {
-    title: "What campaigns can't do",
+    title: "What campaigns can’t do",
     body: (
       <ul>
         <li>Support or oppose candidates or parties, or fund PACs.</li>

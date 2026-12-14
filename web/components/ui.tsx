@@ -7,7 +7,7 @@ import { percent } from "@/lib/format";
 
 export const wrap = "mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 export const label = "font-mono text-xs font-medium uppercase tracking-[0.08em]";
-export const display = "font-display font-extrabold uppercase leading-[0.9] tracking-[-0.02em]";
+export const display = "font-display font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-balance";
 export const prose = "text-[17px] leading-[1.55]";
 
 export function PageHeader({

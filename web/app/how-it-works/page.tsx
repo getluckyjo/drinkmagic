@@ -10,8 +10,8 @@ const backer = [
   ["Pledge", "Choose an amount. In the beta, a pledge is a promise, not a payment."],
   ["Confirm", "Click the link we email you. Only confirmed pledges count in the totals."],
   ["Follow", "Monthly updates, milestone reports and every dollar spent, on the page and by email."],
-  ["Give", "When gifts open in January, we email you once. Turn your pledge into a gift, or don't."],
-  ["See it through", "A final report on every dollar within 60 days of the campaign's end."],
+  ["Give", "When gifts open in January, we email you once. Turn your pledge into a gift, or don’t."],
+  ["See it through", "A final report on every dollar within 60 days of the campaign’s end."],
 ] as const;
 
 const org = [
@@ -27,11 +27,11 @@ const emails = [
   ["When you pledge", "A link to confirm it", "LOBY"],
   ["When you confirm", "What happens next, and the tax status of a gift", "LOBY"],
   ["Every month", "An update from the campaign", "The campaign, sent by LOBY"],
-  ["At each milestone", "What was delivered, or why it wasn't", "The campaign, sent by LOBY"],
+  ["At each milestone", "What was delivered, or why it wasn’t", "The campaign, sent by LOBY"],
   ["If the budget changes", "The old and new figures, and why", "The campaign, sent by LOBY"],
   ["When gifts open", "One email: turn your pledge into a gift?", "LOBY"],
   ["When it ends", "The final report on every dollar", "The campaign, sent by LOBY"],
-  ["Only if you ask", "LOBY's monthly ledger: what came in, what went out", "LOBY"],
+  ["Only if you ask", "LOBY’s monthly ledger: what came in, what went out", "LOBY"],
 ] as const;
 
 function Steps({ items }: { items: ReadonlyArray<readonly [string, string]> }) {
@@ -54,7 +54,7 @@ export default function HowItWorks() {
       <PageHeader
         eyebrow="How it works"
         title="Three steps. No mystery."
-        intro="Pick a campaign, fund it together, follow the money. Here is every step, for backers and for the nonprofits that run campaigns, and exactly how money moves."
+        intro="Every step, for backers and for the nonprofits that run campaigns, and exactly how the money moves."
       />
 
       <section className={`${wrap} pb-16`}>
@@ -112,15 +112,15 @@ export default function HowItWorks() {
       </section>
 
       <section className={`${wrap} py-16`}>
-        <SectionHead eyebrow="What you'll hear from us" title="Updates, not appeals." />
+        <SectionHead eyebrow="What you’ll hear from us" title="Updates, not appeals." />
         <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse text-left">
+          <table className="w-full border-collapse text-left">
             <caption className="sr-only">Every email a backer can receive</caption>
             <thead>
               <tr className={`${label} text-muted`}>
                 <th scope="col" className="pb-3 font-medium">When</th>
                 <th scope="col" className="pb-3 font-medium">What</th>
-                <th scope="col" className="pb-3 font-medium">From</th>
+                <th scope="col" className="hidden pb-3 font-medium sm:table-cell">From</th>
               </tr>
             </thead>
             <tbody>
@@ -128,7 +128,7 @@ export default function HowItWorks() {
                 <tr key={when} className="border-t border-ink">
                   <th scope="row" className="py-4 pr-4 font-semibold">{when}</th>
                   <td className="py-4 pr-4">{what}</td>
-                  <td className={`${label} py-4`}>{from}</td>
+                  <td className={`${label} hidden py-4 sm:table-cell`}>{from}</td>
                 </tr>
               ))}
             </tbody>
@@ -142,9 +142,9 @@ export default function HowItWorks() {
       </section>
 
       <section className={`${wrap} pb-24`}>
-        <div className="grid gap-8 border-t border-ink pt-10 lg:grid-cols-12">
+        <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead eyebrow="What LOBY won't do" title="The lines we don't cross." />
+            <SectionHead eyebrow="What LOBY won’t do" title="The lines we don’t cross." />
           </div>
           <ul className={`${prose} grid gap-4 sm:grid-cols-2 lg:col-span-8`}>
             <li className="border-t border-ink pt-3">Host candidates, parties, PACs or ballot measures.</li>

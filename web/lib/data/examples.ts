@@ -39,7 +39,7 @@ const stockBudget: Campaign["budget"] = [
     id: "ex1-b4",
     position: 4,
     title: "Campaign operations",
-    description: "Campaign lead's time, accounting and the reporting LOBY requires.",
+    description: "Campaign lead’s time, accounting and the reporting LOBY requires.",
     category: "operations",
     amountCents: 1_000_000,
     tier: "core",
@@ -221,7 +221,7 @@ export const EXAMPLE_CAMPAIGNS: Campaign[] = [
         id: "ex1-u3",
         kind: "budget_change",
         title: "Moving $5,000 from ads to the fly-in",
-        body: "More constituents asked to come to Washington than we planned for. With LOBY's approval we moved $5,000 from district advertising to the fly-in, and the fly-in gets stretch money first. Both lines now show $20,000. The old and new budgets stay public.",
+        body: "More constituents asked to come to Washington than we planned for. With LOBY’s approval we moved $5,000 from district advertising to the fly-in, and the fly-in gets stretch money first. Both lines now show $20,000. The old and new budgets stay public.",
         authorName: "Jordan Lee (example)",
         publishedOn: "2026-05-20",
         milestoneId: null,
@@ -238,7 +238,7 @@ export const EXAMPLE_CAMPAIGNS: Campaign[] = [
       {
         id: "ex1-u1",
         kind: "news",
-        title: "We're open",
+        title: "We’re open",
         body: "The campaign is live. Every dollar is tracked against the budget below, and we report every month.",
         authorName: "Jordan Lee (example)",
         publishedOn: "2026-02-02",
@@ -268,7 +268,7 @@ export const EXAMPLE_CAMPAIGNS: Campaign[] = [
     title: "Right to repair for farm equipment in Iowa",
     ask: "Fund the research and public education behind a 2027 right-to-repair bill for farm equipment.",
     summary:
-      "Farmers who can't fix their own tractors lose days at harvest. This campaign pays for an economic study, plain-language guides and testimony from farmers, so legislators see the evidence before they vote.",
+      "Farmers who can’t fix their own tractors lose days at harvest. This campaign pays for an economic study, plain-language guides and testimony from farmers, so legislators see the evidence before they vote.",
     theChange:
       "Iowa legislators receive independent evidence on repair costs, and hear directly from farmers, before voting on a right-to-repair bill in the 2027 session.",
     whyNow:
@@ -296,7 +296,7 @@ export const EXAMPLE_CAMPAIGNS: Campaign[] = [
       {
         name: "Dr. Casey Hart (example)",
         role: "Lead researcher",
-        bio: "Agricultural economist. The study's methods will be published with it.",
+        bio: "Agricultural economist. The study’s methods will be published with it.",
         registeredLobbyist: false,
       },
     ],
@@ -338,7 +338,7 @@ export const EXAMPLE_CAMPAIGNS: Campaign[] = [
         id: "ex2-u1",
         kind: "news",
         title: "Pledges are open",
-        body: "We're collecting pledges ahead of LOBY's launch in January. When gifts open, every backer gets one email asking whether to turn their pledge into a gift.",
+        body: "We’re collecting pledges ahead of LOBY’s launch in January. When gifts open, every backer gets one email asking whether to turn their pledge into a gift.",
         authorName: "Alex Morgan (example)",
         publishedOn: "2026-12-01",
         milestoneId: null,

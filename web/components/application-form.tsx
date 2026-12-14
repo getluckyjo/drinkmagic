@@ -26,7 +26,7 @@ const ADVOCACY = [
   ["not_yet", "Not decided yet"],
 ] as const;
 const H_ELECTION = [
-  ["yes", "Yes, we've made the 501(h) election"],
+  ["yes", "Yes, we’ve made the 501(h) election"],
   ["no", "No, we use the substantial part test"],
   ["unsure", "Not sure"],
 ] as const;
@@ -64,7 +64,7 @@ export function ApplicationForm() {
           ) : (
             <p>
               Thanks. We&rsquo;ve emailed a copy to <strong>{state.email}</strong>. We check your
-              organization&rsquo;s IRS and state records, then reply within 5 working days, usually
+              organization&rsquo;s IRS and state records, then reply within 5 business days, usually
               to book a 30-minute call.
             </p>
           )}
@@ -130,7 +130,7 @@ export function ApplicationForm() {
         </div>
         <TextArea id="a-why" name="whyNow" text="Why now" hint="What makes the next few months the right time? A session, a vote, a rule-making deadline." error={e.whyNow} defaultValue={v?.whyNow} required rows={3} />
         <div className="grid gap-6 sm:grid-cols-2">
-          <TextField id="a-budget" name="budget" text="Budget estimate (USD)" inputMode="decimal" hint="Roughly what the work costs. We'll build the line-by-line budget together." error={e.budget} defaultValue={v?.budget} required />
+          <TextField id="a-budget" name="budget" text="Budget estimate (USD)" inputMode="decimal" hint="Roughly what the work costs. We’ll build the line-by-line budget together." error={e.budget} defaultValue={v?.budget} required />
           <SelectField id="a-advocacy" name="advocacyBy" text="Who does the advocacy" options={ADVOCACY} error={e.advocacyBy} defaultValue={v?.advocacyBy} required />
         </div>
         <TextArea id="a-timeline" name="timeline" text="Rough timeline" hint="The main steps and when. These become your milestones." error={e.timeline} defaultValue={v?.timeline} required rows={3} />
