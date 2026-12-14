@@ -333,19 +333,23 @@ LOBY can't take back money a nonprofit has received. Its tools are transparency,
 
 ## 9. The PRs
 
-**Branch set-up first.** All the work so far is on one branch, `claude/youthful-cray-ewe9f4`, which is also the repository's default branch and what Vercel deploys. To review changes as pull requests, the repository needs a `main` branch to merge into: make `main` from the current branch, set it as the default and production branch in GitHub and Vercel, and open each PR below against it. I can do the git side when you say so; the GitHub and Vercel settings are yours.
+**Branch set-up.** `main` now exists, starting from the branded beta site (c29f777), and the Phase 0 work is open as pull requests against it. Still to do in settings: make `main` the default branch in GitHub, and Vercel's production branch **only after #1 to #5 have merged**. Switch Vercel earlier and the live site goes back to the older version.
 
 Sizes: S under a day, M one to two days, L three to five days.
 
-### Phase 0: built (on the branch now)
+### Phase 0: built, open as pull requests
 
-| PR | Scope | Size |
+Merge in this order, with **"Create a merge commit"** (not squash), and delete each branch after merging so GitHub moves the next PR onto `main`. #2 is independent and can merge at any time.
+
+| PR | Scope | Base |
 |---|---|---|
-| 1. Brand and site pages | Brand, header and footer, home, how it works, ledger, rules, about, privacy and terms drafts, 404 | Done |
-| 2. Data layer and example campaigns | Types, formatters, examples, Supabase queries, cached reads, preview mode | Done |
-| 3. Schema | Tables, row-level security, grants, totals trigger | Done |
-| 4. Pledge flow | Form, disclosures, CA/HI gate, double opt-in, confirm page, emails, fee maths and tests | Done |
-| 5. Campaign applications | `/start` form, validation, emails | Done |
+| [#1 Data layer, example campaigns and fee maths](https://github.com/getluckyjo/drinkmagic/pull/1) | Types, formatters, Supabase queries, cached reads, preview mode, fee maths and tests | `main` |
+| [#2 Schema](https://github.com/getluckyjo/drinkmagic/pull/2) | Tables, row-level security, grants, totals trigger | `main` |
+| [#3 Site pages](https://github.com/getluckyjo/drinkmagic/pull/3) | Header and footer, home, campaigns, campaign page, how it works, ledger, rules, about, privacy and terms drafts, 404 | #1 |
+| [#4 Pledge flow](https://github.com/getluckyjo/drinkmagic/pull/4) | Form, disclosures, CA/HI gate, double opt-in, confirm page, emails, README | #3 |
+| [#5 Campaign applications](https://github.com/getluckyjo/drinkmagic/pull/5) | `/start` form, validation, emails | #4 |
+
+This plan, `research/07` and the beta-plan correction are on `claude/youthful-cray-ewe9f4` only, not in these PRs.
 
 ### Phase 1: beta go-live (this week and next)
 
