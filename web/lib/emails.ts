@@ -95,3 +95,35 @@ export function pledgeConfirmedEmail(a: {
     ]),
   };
 }
+
+export function applicationReceivedEmail(a: { contactName: string; campaignTitle: string }) {
+  return {
+    subject: "We've received your campaign application",
+    ...render("Application received", [
+      { p: `Thanks, ${a.contactName}. We've received your application for "${a.campaignTitle}".` },
+      {
+        p: "What happens next: we check your organization's IRS and state records, then reply within 5 working days, usually to book a 30-minute call. If it's a fit, we build the campaign page with you: goal, budget, milestones and the people doing the work.",
+      },
+      { small: "Questions? Reply to this email." },
+    ]),
+  };
+}
+
+export function applicationAlertEmail(a: {
+  legalName: string;
+  ein: string;
+  nonprofitType: NonprofitType;
+  campaignTitle: string;
+  budgetCents: number;
+  contactEmail: string;
+}) {
+  return {
+    subject: `New application: ${a.campaignTitle}`,
+    ...render("New campaign application", [
+      { p: `${a.legalName} (EIN ${a.ein}, ${NONPROFIT_LABEL[a.nonprofitType]})` },
+      { p: `Campaign: ${a.campaignTitle}. Budget estimate: ${money(a.budgetCents)}.` },
+      { p: `Contact: ${a.contactEmail}` },
+      { small: "Review it in the applications table in Supabase." },
+    ]),
+  };
+}
