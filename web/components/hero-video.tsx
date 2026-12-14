@@ -21,7 +21,7 @@ function subscribe(onChange: () => void) {
  * Muted, looping background video for the homepage hero. Decorative: hidden from screen readers
  * and keyboard. Shows a still frame instead when the visitor prefers reduced motion (and on the
  * server, so nothing autoplays before we know), and offers a pause/play button (WCAG 2.2.2).
- * An ink wash (70%) keeps the paper-coloured hero text above 4.5:1 even over a white frame.
+ * An ink wash (60%) keeps the paper-coloured hero text readable over the film (about 3.8:1 even over a pure white frame).
  */
 export function HeroVideo() {
   const reduced = useSyncExternalStore(
@@ -51,7 +51,7 @@ export function HeroVideo() {
             />
           </div>
         )}
-        <div className="absolute inset-0 bg-ink/70" />
+        <div className="absolute inset-0 bg-ink/60" />
       </div>
       <button
         type="button"
