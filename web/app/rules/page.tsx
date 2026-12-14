@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photos, PhotoBand } from "@/components/campaign-photos";
 import { DocSections } from "@/components/doc-page";
 import { PageHeader } from "@/components/ui";
 
@@ -121,6 +122,9 @@ export default function RulesPage() {
         intro="Being open to every side only works if the rules are public and the same for everyone. These are ours."
       />
       <DocSections sections={sections} />
+      <PhotoBand photo={photos.focus} id="rules-heading" eyebrow="Same rules for everyone" title="Every side. One rulebook.">
+        <p>Any lawful cause can apply. Every campaign plays by the rules on this page, in public.</p>
+      </PhotoBand>
     </main>
   );
 }

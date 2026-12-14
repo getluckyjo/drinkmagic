@@ -5,6 +5,7 @@ import portrait0055 from "@/public/images/we-have-a-dream/0055.jpg";
 import signs0264 from "@/public/images/we-have-a-dream/0264.jpg";
 import embrace0451 from "@/public/images/we-have-a-dream/0451.jpg";
 import immune0479 from "@/public/images/we-have-a-dream/0479.jpg";
+import focus0593 from "@/public/images/we-have-a-dream/0593.jpg";
 import standing0525 from "@/public/images/we-have-a-dream/0525.jpg";
 import imagine0665 from "@/public/images/we-have-a-dream/0665.jpg";
 import bubbles0765 from "@/public/images/we-have-a-dream/0765.jpg";
@@ -40,6 +41,11 @@ export const photos = {
     src: embrace0451,
     alt: "Black and white: two people hug tightly in the middle of a crowd on a city street.",
     position: "50% 45%",
+  },
+  focus: {
+    src: focus0593,
+    alt: "Black and white: a young man in a dark suit and tie looks ahead with quiet determination, others marching behind him.",
+    position: "50% 30%",
   },
   standing: {
     src: standing0525,
