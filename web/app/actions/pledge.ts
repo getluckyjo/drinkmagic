@@ -7,6 +7,7 @@ import { recentEmailCount, sendEmail } from "@/lib/email";
 import { pledgeAlreadyConfirmedEmail, pledgeConfirmEmail, pledgeConfirmedEmail } from "@/lib/emails";
 import { adminDb } from "@/lib/supabase";
 import { pledgeLinkState } from "@/lib/pledge-link";
+import { preferencesUrl, unsubscribeUrl } from "@/lib/preferences";
 import { allowRequest, TOO_MANY } from "@/lib/rate-limit";
 import { hashToken, newToken } from "@/lib/tokens";
 import { verifyHuman } from "@/lib/turnstile";
@@ -102,8 +103,19 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
     .maybeSingle();
 
   if (existing?.confirmed_at && !existing.cancelled_at) {
-    const mail = pledgeAlreadyConfirmedEmail({ campaignTitle: campaign.title, campaignUrl });
-    await sendEmail({ to: values.email, ...mail, template: "pledge_already_confirmed", backerId: backer.id, campaignId: campaign.id });
+    const mail = pledgeAlreadyConfirmedEmail({
+      campaignTitle: campaign.title,
+      campaignUrl,
+      preferencesUrl: preferencesUrl(backer.id),
+    });
+    await sendEmail({
+      to: values.email,
+      ...mail,
+      template: "pledge_already_confirmed",
+      backerId: backer.id,
+      campaignId: campaign.id,
+      unsubscribeUrl: unsubscribeUrl(backer.id),
+    });
     return sent;
   }
 
@@ -121,6 +133,8 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
     confirm_token_expires_at: new Date(Date.now() + TOKEN_DAYS * 86_400_000).toISOString(),
     confirmed_at: null,
     cancelled_at: null,
+    // A new pledge starts with the campaign's updates on.
+    updates_opt_out_at: null,
   };
   const { error } = existing
     ? await db.from("pledges").update(pledge).eq("id", existing.id)
@@ -133,8 +147,16 @@ export async function submitPledge(_prev: PledgeState, fd: FormData): Promise<Pl
     nonprofitType: campaign.organization.nonprofitType,
     amountCents: amountCents!,
     confirmUrl: `${config.siteUrl}/pledge/confirm?token=${token}`,
+    preferencesUrl: preferencesUrl(backer.id),
   });
-  await sendEmail({ to: values.email, ...mail, template: "pledge_confirm", backerId: backer.id, campaignId: campaign.id });
+  await sendEmail({
+    to: values.email,
+    ...mail,
+    template: "pledge_confirm",
+    backerId: backer.id,
+    campaignId: campaign.id,
+    unsubscribeUrl: unsubscribeUrl(backer.id),
+  });
   return sent;
 }
 
@@ -170,6 +192,9 @@ export async function confirmPledge(_prev: ConfirmState, fd: FormData): Promise<
       .from("backers")
       .update({
         email_confirmed_at: p.backer.email_confirmed_at ?? now,
+        // Confirming a pledge is a fresh yes to email about it, so it undoes "unsubscribe from
+        // everything". Other campaigns' updates and the ledger stay as the backer left them.
+        unsubscribed_at: null,
         ...(p.wants_news ? { news_opt_in: true } : {}),
       })
       .eq("id", p.backer.id);
@@ -180,8 +205,16 @@ export async function confirmPledge(_prev: ConfirmState, fd: FormData): Promise<
       nonprofitType: p.campaign.organization.nonprofit_type,
       amountCents: Number(p.amount_cents),
       campaignUrl: `${config.siteUrl}/campaigns/${p.campaign.slug}`,
+      preferencesUrl: preferencesUrl(p.backer.id),
     });
-    await sendEmail({ to: p.backer.email, ...mail, template: "pledge_confirmed", backerId: p.backer.id, campaignId: p.campaign.id });
+    await sendEmail({
+      to: p.backer.email,
+      ...mail,
+      template: "pledge_confirmed",
+      backerId: p.backer.id,
+      campaignId: p.campaign.id,
+      unsubscribeUrl: unsubscribeUrl(p.backer.id),
+    });
 
     updateTag(TAGS.campaigns);
     updateTag(TAGS.campaign(p.campaign.slug));

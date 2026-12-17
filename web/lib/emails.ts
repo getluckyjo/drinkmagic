@@ -1,4 +1,5 @@
 import "server-only";
+import { config } from "@/lib/config";
 import { DEDUCTIBILITY, NONPROFIT_LABEL, money } from "@/lib/format";
 import type { NonprofitType } from "@/lib/types";
 
@@ -14,7 +15,12 @@ interface Block {
   small?: string;
 }
 
-function render(heading: string, blocks: Block[]): { text: string; html: string } {
+/**
+ * Builds the plain text and HTML. Emails to backers pass their preferences page, which goes
+ * in the footer with LOBY's postal address once that is set.
+ */
+function render(heading: string, blocks: Block[], preferencesUrl?: string): { text: string; html: string } {
+  const address = config.postalAddress;
   const text = [
     heading.toUpperCase(),
     "",
@@ -23,6 +29,8 @@ function render(heading: string, blocks: Block[]): { text: string; html: string 
       "",
     ]),
     "LOBY. Lobbying for the people.",
+    ...(preferencesUrl ? [`Change your emails, unsubscribe or cancel a pledge: ${preferencesUrl}`] : []),
+    ...(address ? [address] : []),
   ].join("\n");
   const body = blocks
     .map((b) => {
@@ -37,7 +45,11 @@ function render(heading: string, blocks: Block[]): { text: string; html: string 
 <p style="margin:0 0 24px;font:700 22px Arial,sans-serif;letter-spacing:1px">LOBY<span style="color:#E74725">_</span></p>
 <h1 style="margin:0 0 20px;font:800 28px/1.1 'Arial Narrow',Arial,sans-serif;text-transform:uppercase">${esc(heading)}</h1>
 ${body}
-<p style="margin:32px 0 0;border-top:1px solid #20211D;padding-top:12px;font-size:12px;color:#625F55">LOBY. Lobbying for the people.</p>
+<div style="margin:32px 0 0;border-top:1px solid #20211D;padding-top:12px;font-size:12px;line-height:1.5;color:#625F55">
+<p style="margin:0">LOBY. Lobbying for the people.</p>
+${preferencesUrl ? `<p style="margin:8px 0 0"><a href="${esc(preferencesUrl)}" style="color:#20211D">Change your emails, unsubscribe or cancel a pledge</a></p>` : ""}
+${address ? `<p style="margin:8px 0 0">${esc(address)}</p>` : ""}
+</div>
 </div></body></html>`;
   return { text, html };
 }
@@ -48,6 +60,7 @@ export function pledgeConfirmEmail(a: {
   nonprofitType: NonprofitType;
   amountCents: number;
   confirmUrl: string;
+  preferencesUrl: string;
 }) {
   return {
     subject: `Confirm your ${money(a.amountCents)} pledge`,
@@ -60,18 +73,18 @@ export function pledgeConfirmEmail(a: {
           "A pledge is not a payment. When gifts open, we’ll email you once to ask whether you want to turn it into a gift. If you didn’t make this pledge, ignore this email and nothing happens.",
       },
       { p: DEDUCTIBILITY[a.nonprofitType] },
-    ]),
+    ], a.preferencesUrl),
   };
 }
 
-export function pledgeAlreadyConfirmedEmail(a: { campaignTitle: string; campaignUrl: string }) {
+export function pledgeAlreadyConfirmedEmail(a: { campaignTitle: string; campaignUrl: string; preferencesUrl: string }) {
   return {
     subject: "You’ve already pledged to this campaign",
     ...render("You’ve already pledged", [
       { p: `Someone, probably you, tried to pledge again to "${a.campaignTitle}" with this email address.` },
       { p: "Your confirmed pledge hasn’t changed. To change the amount, reply to this email and we’ll update it." },
       { button: { label: "See the campaign", url: a.campaignUrl } },
-    ]),
+    ], a.preferencesUrl),
   };
 }
 
@@ -81,6 +94,7 @@ export function pledgeConfirmedEmail(a: {
   nonprofitType: NonprofitType;
   amountCents: number;
   campaignUrl: string;
+  preferencesUrl: string;
 }) {
   return {
     subject: `Pledge confirmed: ${a.campaignTitle}`,
@@ -91,8 +105,8 @@ export function pledgeConfirmedEmail(a: {
       },
       { p: "Until then you’ll hear about milestones and monthly updates from the campaign, and nothing else unless you asked for it." },
       { button: { label: "See the campaign", url: a.campaignUrl } },
-      { small: "Every email has a link to stop campaign updates. Reply to this email to cancel your pledge." },
-    ]),
+      { small: "Every email from us has a link at the bottom to change what you get or cancel your pledge." },
+    ], a.preferencesUrl),
   };
 }
 

@@ -136,3 +136,24 @@ export interface LedgerEntry {
   amountCents: number;
   evidenceUrl: string | null;
 }
+
+/** What a backer sees and changes on their email preferences page. */
+export interface PreferencePledge {
+  id: string;
+  amountCents: number;
+  confirmed: boolean;
+  campaignTitle: string;
+  campaignSlug: string;
+  orgName: string;
+  /** Gets this campaign's update emails. */
+  updatesOn: boolean;
+}
+
+export interface Preferences {
+  email: string;
+  /** Gets LOBY's monthly ledger email. */
+  newsOn: boolean;
+  /** Unsubscribed from everything except receipts and notices about their pledges or gifts. */
+  unsubscribed: boolean;
+  pledges: PreferencePledge[];
+}

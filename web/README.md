@@ -27,7 +27,8 @@ Example campaigns stay in preview mode even after a database is linked; real cam
 
 1. Create a Supabase project (US East for US users).
 2. Apply the schema: paste each file in `supabase/migrations/` into the SQL editor and run them in
-   order (`20261214120000_loby_init.sql`, `20261214160000_hardening.sql`, then `20261217090000_admin_gates.sql`), or run `supabase db push`
+   order (`20261214120000_loby_init.sql`, `20261214160000_hardening.sql`, `20261217090000_admin_gates.sql`,
+   then `20261217120000_email_preferences.sql`), or run `supabase db push`
    with the Supabase CLI linked to the project.
 3. In Vercel (Project → Settings → Environment Variables) set the variables below for Production and Preview,
    then redeploy.
@@ -46,6 +47,8 @@ Example campaigns stay in preview mode even after a database is linked; real cam
 | `TURNSTILE_SECRET_KEY` | recommended | Server check for Turnstile. Without it, the check is skipped |
 | `PLATFORM_REGISTERED_STATES` | no | Comma list, e.g. `CA,HI`. See below |
 | `NEXT_PUBLIC_SITE_URL` | no | Base URL for links in emails. Defaults to the Vercel production URL |
+| `EMAIL_LINK_SECRET` | recommended | Any long random string. Signs the email preferences links. Without it, a key derived from `SUPABASE_SECRET_KEY` is used, so rotating that key breaks links in emails already sent |
+| `EMAIL_POSTAL_ADDRESS` | before campaign emails | LOBY's postal address, one line, printed at the foot of every email (CAN-SPAM) |
 | `CRON_SECRET` | yes, with Supabase | Any long random string. Vercel Cron sends it to the daily clean-up job; without it the job refuses to run |
 
 The site switches out of preview mode only when the URL, publishable key and secret key are all set.
@@ -77,10 +80,26 @@ campaign, drafts included.
   custom SMTP (Resend) is set up; it allows only a few emails an hour, which is enough for a handful of reviewers.
 - In preview mode `/admin` shows clearly labelled example figures and sign-in is off.
 
+## Email preferences (`/preferences`)
+
+Every email to a backer ends with a link to `/preferences?token=…`, where they can stop or restart each
+campaign's updates, turn LOBY's monthly ledger on or off, cancel a pledge, or unsubscribe from everything.
+There is no sign-in: the token is the backer's id signed with HMAC-SHA256 (`lib/backer-link.ts`), so links
+never expire and nothing is stored. Changing `EMAIL_LINK_SECRET` invalidates every link already sent.
+
+- Emails also carry `List-Unsubscribe` and `List-Unsubscribe-Post` headers (RFC 8058), so mail apps show
+  their own unsubscribe button. It POSTs to `/api/unsubscribe?token=…`; a GET there only opens the
+  preferences page, so link scanners can't unsubscribe anyone.
+- Who gets what is set out at the top of `20261217120000_email_preferences.sql`. In short: campaign updates
+  need a confirmed pledge with `updates_opt_out_at` empty; the ledger needs `news_opt_in`; "unsubscribe from
+  everything" (`backers.unsubscribed_at`) stops both and the one "gifts are open" email. Receipts and notices
+  that change a pledge or gift always go. Confirming a new pledge clears `unsubscribed_at`.
+- Cancelling a pledge sets `cancelled_at`, so the totals trigger takes it out of the campaign's total at once.
+
 ## Hardening
 
 - **Rate limits.** Per visitor and form: 10 pledges per 10 minutes, 20 confirmations per 10 minutes,
-  5 applications per hour (`lib/rate-window.ts`). With Supabase linked the count is shared across
+  5 applications per hour, 30 email preference changes per 10 minutes (`lib/rate-window.ts`). With Supabase linked the count is shared across
   servers (`hit_rate_limit`); before that it is per server. Only a salted hash of the address is stored.
 - **Security headers** in `next.config.ts`: a content security policy that allows only this site and
   Cloudflare Turnstile (plus Vercel's comment toolbar on preview deployments), HSTS, no framing,

@@ -262,7 +262,7 @@ LOBY can't take back money a nonprofit has received. Its tools are transparency,
 |---|---|---|---|
 | Confirm your pledge | Pledge made | LOBY | No (asked for) |
 | Pledge confirmed | Link clicked | LOBY | No |
-| Gifts are open | Campaign starts gifts | LOBY | No (promised once) |
+| Gifts are open | Campaign starts gifts | LOBY | Only by unsubscribing from everything (sent once) |
 | Receipt | Gift succeeded | Nonprofit via LOBY | No (legal) |
 | Refund confirmed | Refund processed | LOBY | No |
 | Paused / cancelled / standing lost | LOBY action | LOBY | No (service notice) |
@@ -292,7 +292,7 @@ LOBY can't take back money a nonprofit has received. Its tools are transparency,
 ### 6.5 Mechanics
 
 - Every campaign email carries a one-click unsubscribe (`List-Unsubscribe` with one-click POST), a link to email preferences, and the LLC's postal address (decision D7).
-- Preferences by token link, no login: per-campaign updates on or off, ledger on or off, unsubscribe from everything except receipts and service notices.
+- Preferences by token link, no login: per-campaign updates on or off, ledger on or off, cancel a pledge, unsubscribe from everything except receipts and service notices. **Built** (`/preferences`, `/api/unsubscribe`): the link is the backer's id signed with HMAC, and the choices are `pledges.updates_opt_out_at`, `backers.news_opt_in` and `backers.unsubscribed_at`. The postal address prints once `EMAIL_POSTAL_ADDRESS` is set.
 - SPF, DKIM and DMARC on the sending domain. Campaign updates go from a subdomain (e.g. `updates.joinloby.com`) so their reputation is separate from receipts.
 - Every send is logged (who, what template, when) for caps and proof.
 
@@ -329,7 +329,7 @@ LOBY can't take back money a nonprofit has received. Its tools are transparency,
 | Cloudflare Turnstile | Bot checks on every public form |
 | IRS bulk files | Nightly status checks (BMF, Pub 78, auto-revocation) plus California FTB and AG lists |
 
-**Tables to add** for launch: `gifts` (one per charge, with Stripe IDs, fee, status, receipt number), `refunds`, `organization_members` (who can act for a nonprofit, and the authorised officer), `agreements` (signed version, signer, time), `standing_checks` (each nightly result), `email_preferences` (per backer per campaign), `audit_log` (every admin action), `revisions` already exists. Totals then count confirmed pledges in the beta and successful, unrefunded gifts after launch.
+**Tables to add** for launch: `gifts` (one per charge, with Stripe IDs, fee, status, receipt number), `refunds`, `organization_members` (who can act for a nonprofit, and the authorised officer), `agreements` (signed version, signer, time), `standing_checks` (each nightly result), `audit_log` (every admin action), `revisions` already exists. Totals then count confirmed pledges in the beta and successful, unrefunded gifts after launch.
 
 ## 9. The PRs
 

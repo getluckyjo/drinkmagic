@@ -1,5 +1,7 @@
 // Shapes returned by the form server actions to their client forms.
 
+import type { Preferences } from "@/lib/types";
+
 export type FieldErrors = Record<string, string>;
 
 export type PledgeState =
@@ -21,3 +23,9 @@ export type SignInState =
   | { status: "idle" }
   | { status: "error"; message: string; email: string }
   | { status: "sent"; email: string };
+
+export interface PreferencesState {
+  status: "idle" | "saved" | "error";
+  message: string;
+  data: Preferences;
+}

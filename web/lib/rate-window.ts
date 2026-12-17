@@ -14,6 +14,7 @@ export const LIMITS = {
   confirm: { max: 20, windowSeconds: 10 * 60 },
   apply: { max: 5, windowSeconds: 60 * 60 },
   signIn: { max: 5, windowSeconds: 15 * 60 },
+  preferences: { max: 30, windowSeconds: 10 * 60 },
 } as const satisfies Record<string, Limit>;
 
 export type LimitName = keyof typeof LIMITS;
