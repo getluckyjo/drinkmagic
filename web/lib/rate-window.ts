@@ -13,6 +13,7 @@ export const LIMITS = {
   pledge: { max: 10, windowSeconds: 10 * 60 },
   confirm: { max: 20, windowSeconds: 10 * 60 },
   apply: { max: 5, windowSeconds: 60 * 60 },
+  signIn: { max: 5, windowSeconds: 15 * 60 },
 } as const satisfies Record<string, Limit>;
 
 export type LimitName = keyof typeof LIMITS;

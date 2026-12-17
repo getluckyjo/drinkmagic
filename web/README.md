@@ -27,7 +27,7 @@ Example campaigns stay in preview mode even after a database is linked; real cam
 
 1. Create a Supabase project (US East for US users).
 2. Apply the schema: paste each file in `supabase/migrations/` into the SQL editor and run them in
-   order (`20261214120000_loby_init.sql`, then `20261214160000_hardening.sql`), or run `supabase db push`
+   order (`20261214120000_loby_init.sql`, `20261214160000_hardening.sql`, then `20261217090000_admin_gates.sql`), or run `supabase db push`
    with the Supabase CLI linked to the project.
 3. In Vercel (Project → Settings → Environment Variables) set the variables below for Production and Preview,
    then redeploy.
@@ -41,6 +41,7 @@ Example campaigns stay in preview mode even after a database is linked; real cam
 | `EMAIL_FROM` | no | Default `LOBY <hello@joinloby.com>`; must be on a domain verified in Resend |
 | `EMAIL_REPLY_TO` | no | Reply-to address for all emails |
 | `ADMIN_EMAIL` | no | Gets an alert for every campaign application |
+| `ADMIN_EMAILS` | for /admin | Comma list of reviewers who may sign in to the dashboard. Falls back to `ADMIN_EMAIL` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | recommended | Cloudflare Turnstile widget on the forms |
 | `TURNSTILE_SECRET_KEY` | recommended | Server check for Turnstile. Without it, the check is skipped |
 | `PLATFORM_REGISTERED_STATES` | no | Comma list, e.g. `CA,HI`. See below |
@@ -58,6 +59,23 @@ The site switches out of preview mode only when the URL, publishable key and sec
 - Campaign totals (`raised_cents`, `backer_count`) are kept by a trigger and count **confirmed,
   uncancelled** pledges only.
 - Tested against Postgres 16 with Supabase-style roles before commit.
+
+## Reviewer dashboard (`/admin`)
+
+Reviewers sign in at `/admin/sign-in` with a Supabase Auth magic link, then see the three beta gates
+(3,000 confirmed backers, $25,000 pledged, 3 organizations applying), the latest 50 applications and every
+campaign, drafts included.
+
+- Only addresses in `ADMIN_EMAILS` get a link; everyone else sees the same "check your email" answer, so
+  the form doesn't reveal who the reviewers are. The list is checked on every request.
+- The server makes each reviewer's Supabase user itself, so in Supabase (Authentication → Sign In / Providers)
+  **switch off "Allow new users to sign up"**. Signed-in users have the same database rights as anonymous
+  visitors; the dashboard reads with the secret key on the server, after the reviewer check.
+- In Supabase (Authentication → URL Configuration) set the Site URL to the live address and add
+  `https://<your domain>/admin/auth/callback` (and the Vercel preview pattern if wanted) to the redirect URLs.
+- `proxy.ts` refreshes the session on `/admin` requests only. Supabase's built-in email sends the links until
+  custom SMTP (Resend) is set up; it allows only a few emails an hour, which is enough for a handful of reviewers.
+- In preview mode `/admin` shows clearly labelled example figures and sign-in is off.
 
 ## Hardening
 

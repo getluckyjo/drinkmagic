@@ -27,6 +27,14 @@ export const config = {
   emailFrom: env("EMAIL_FROM") ?? "LOBY <hello@joinloby.com>",
   emailReplyTo: env("EMAIL_REPLY_TO"),
   adminEmail: env("ADMIN_EMAIL"),
+  /**
+   * Reviewers who may sign in to /admin, comma separated. Falls back to ADMIN_EMAIL so the
+   * person who gets application alerts can always see the dashboard.
+   */
+  reviewerEmails: (env("ADMIN_EMAILS", "ADMIN_EMAIL") ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean),
   turnstileSecret: env("TURNSTILE_SECRET_KEY"),
   /**
    * States where LOBY has registered as a charitable fundraising platform, e.g. "CA,HI".
