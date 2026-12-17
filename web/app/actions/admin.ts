@@ -1,7 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { authClient, isReviewer } from "@/lib/admin-auth";
+import { refresh } from "next/cache";
+import { authClient, currentReviewer, isReviewer } from "@/lib/admin-auth";
+import { APPLICATION_STATUSES } from "@/lib/data/admin";
 import { config, databaseConnected } from "@/lib/config";
 import { adminDb } from "@/lib/supabase";
 import { allowRequest, TOO_MANY } from "@/lib/rate-limit";
@@ -38,4 +40,16 @@ export async function requestSignIn(_prev: SignInState, fd: FormData): Promise<S
 export async function signOut(): Promise<void> {
   if (databaseConnected()) await (await authClient()).auth.signOut();
   redirect("/admin/sign-in");
+}
+
+/** Moves an application along the review steps. Reviewers only. */
+export async function setApplicationStatus(fd: FormData): Promise<void> {
+  const id = String(fd.get("id") ?? "");
+  const status = String(fd.get("status") ?? "");
+  if (!databaseConnected()) return;
+  if (!(await currentReviewer())) redirect("/admin/sign-in");
+  if (!/^[0-9a-f-]{36}$/.test(id) || !(APPLICATION_STATUSES as readonly string[]).includes(status)) return;
+  const { error } = await adminDb().from("applications").update({ status }).eq("id", id);
+  if (error) console.error(`[admin] status update failed: ${error.message}`);
+  refresh();
 }
