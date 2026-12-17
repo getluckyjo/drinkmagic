@@ -16,3 +16,8 @@ export type ApplicationState =
   | { status: "idle" }
   | { status: "error"; message: string; fieldErrors: FieldErrors; values: Record<string, string> }
   | { status: "received"; preview: boolean; email: string };
+
+export type SignInState =
+  | { status: "idle" }
+  | { status: "error"; message: string; email: string }
+  | { status: "sent"; email: string };
