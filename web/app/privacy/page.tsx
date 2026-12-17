@@ -55,8 +55,11 @@ const sections = [
     title: "Your choices",
     body: (
       <ul>
-        <li>Stop campaign emails with the link in any email.</li>
-        <li>Cancel a pledge, see what we hold about you, or ask us to delete it: reply to any email from us.</li>
+        <li>
+          Stop a campaign&rsquo;s updates, stop the monthly ledger, cancel a pledge or unsubscribe from
+          everything: use the link at the bottom of any email from us.
+        </li>
+        <li>See what we hold about you, or ask us to delete it: reply to any email from us.</li>
         <li>We reply within 30 days.</li>
       </ul>
     ),

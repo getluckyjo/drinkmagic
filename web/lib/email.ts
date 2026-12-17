@@ -11,6 +11,8 @@ export interface Email {
   template: string;
   backerId?: string;
   campaignId?: string;
+  /** One-click unsubscribe address. Mail apps show their own unsubscribe button for it. */
+  unsubscribeUrl?: string;
 }
 
 /**
@@ -35,6 +37,14 @@ export async function sendEmail(email: Email): Promise<boolean> {
       text: email.text,
       html: email.html,
       ...(config.emailReplyTo ? { reply_to: config.emailReplyTo } : {}),
+      ...(email.unsubscribeUrl
+        ? {
+            headers: {
+              "List-Unsubscribe": `<${email.unsubscribeUrl}>`,
+              "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+            },
+          }
+        : {}),
     }),
   });
   if (!res.ok) {

@@ -37,6 +37,13 @@ export const config = {
     .filter(Boolean),
   turnstileSecret: env("TURNSTILE_SECRET_KEY"),
   /**
+   * Signs the links in backers' emails (preferences, unsubscribe). Optional: without it, a key
+   * is derived from the Supabase secret key, so rotating that key retires old links.
+   */
+  emailLinkSecret: env("EMAIL_LINK_SECRET"),
+  /** LOBY's postal address, printed at the foot of every email once set. */
+  postalAddress: env("EMAIL_POSTAL_ADDRESS"),
+  /**
    * States where LOBY has registered as a charitable fundraising platform, e.g. "CA,HI".
    * Until a state is listed, backers there can't pledge to 501(c)(3) campaigns.
    */
